@@ -1,0 +1,25 @@
+{
+  "slug": "sqli",
+  "number": 2,
+  "title": "SQL インジェクション",
+  "summary": "入力値が SQL 文の一部として解釈されてしまう脆弱性。ログイン認証の回避や、データベースの情報漏えいにつながります。",
+  "owasp": "A03:2021 インジェクション",
+  "lab": {
+    "url": "http://127.0.0.1:8002",
+    "service": "lab-sqli",
+    "dir": "labs/02-sqli"
+  },
+  "flags": [
+    {
+      "id": "login",
+      "label": "課題1: ログイン認証の回避",
+      "sha256": "d2d7b952ce03c65e6b4ed85308acdc7d8fb1613e459d2fefdb6d83da543c1820"
+    },
+    {
+      "id": "union",
+      "label": "課題2: UNION による情報の抜き出し",
+      "sha256": "d3f727d949266d2ce889ecf0ea9c1aa57d9862747f1a1d03c07b2c780bcdeb98"
+    }
+  ],
+  "quizPassScore": 0.8
+}

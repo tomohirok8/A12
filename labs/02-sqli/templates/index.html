@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>演習ラボ: SQL インジェクション</h1>
+<ol>
+  <li><a href="{{ url_for('login') }}">課題1: ログインフォーム</a> — パスワードを知らずに admin としてログインし、フラグを取ってください。</li>
+  <li><a href="{{ url_for('search') }}">課題2: 商品検索</a> — 検索結果に、商品ではない秘密のデータ(secrets テーブル)を表示させてください。</li>
+</ol>
+<p>各ページには、学習のために実際に実行された SQL 文が表示されます。</p>
+{% endblock %}

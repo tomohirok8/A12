@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>課題2: 商品検索</h1>
+<form method="get">
+  <label for="q">商品名</label>
+  <input type="text" id="q" name="q" value="{{ q }}" autocomplete="off">
+  <button type="submit">検索</button>
+</form>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+{% if sql %}<h2>実行された SQL</h2><pre class="sql">{{ sql }}</pre>{% endif %}
+{% if q and not error %}
+<table>
+  <tr><th>商品名</th><th>価格</th></tr>
+  {% for r in rows %}<tr><td>{{ r[0] }}</td><td>{{ r[1] }}</td></tr>{% else %}<tr><td colspan="2">該当する商品はありません</td></tr>{% endfor %}
+</table>
+{% endif %}
+{% endblock %}
