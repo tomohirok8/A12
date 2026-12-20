@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}ヤマネコ物産 ステージング(裏ステージ){% endblock %}
+{% block content %}
+<!--
+  開発メモ(山田 → 田中):
+  公開前の設定バックアップ、まだ消してないよね? よくある名前だと誰でも見つけちゃう。
+  ダッシュボードは app.js が内部APIから数字を引いてる。キーは go-live までにサーバー側へ。
+-->
+<h1>🔥 裏ステージ: 置き忘れた裏口</h1>
+<p class="note">
+  本番公開前の<strong>ステージング環境</strong>が見つかりました。実務の偵察でよくある「置き忘れ」が2つあります。
+  見つけたフラグ <code>A12{...}</code> はアプリの提出欄に入れるとクリアです。
+</p>
+
+<div class="card">
+  <h2>裏課題1: 置き忘れた設定バックアップ</h2>
+  <p>公開前のサイトには、環境設定(<code>.env</code>)の<strong>バックアップ</strong>が消し忘れられていることがよくあります。
+     ナビには出ていませんが、<strong>よくあるファイル名を試す(推測する)</strong>と見つかります。</p>
+  <p class="note">💡 ヒント: 設定ファイルのバックアップによくある名前(例: <code>.env</code>、<code>.env.bak</code>、
+     <code>config.bak</code> など)を、この <code>/ura/</code> の下で開いてみましょう。本編で使った <code>wordlist.txt</code> の考え方と同じです。</p>
+</div>
+
+<div class="card">
+  <h2>裏課題2: 画面の JavaScript に書かれた秘密</h2>
+  <p>この画面は <code>app.js</code> を読み込み、内部向けの API から数字を取ってきます。
+     「ページのソース」や読み込まれる <strong>JavaScript ファイル</strong>は、誰でも読めます。
+     そこに<strong>キーがそのまま書かれていたら</strong>、どうなるでしょう。</p>
+  <p class="note">💡 ヒント: 読み込まれている <code>/ura/static/app.js</code> を開いて中身を読み、
+     そこに書かれたキーで、ナビに出ていない内部 API を呼んでみましょう。</p>
+  <pre id="metrics">(app.js が内部 API から読み込みます)</pre>
+</div>
+
+<script src="/ura/static/app.js"></script>
+{% endblock %}

@@ -23,5 +23,22 @@
   ],
   "quizPassScore": 0.8,
   "recommendedLevel": 1,
-  "skill": "偵察"
+  "skill": "偵察",
+  "ura": {
+    "title": "置き忘れた裏口",
+    "summary": "本編(robots.txt・エラー表示・HTMLコメント)につづく偵察の上級編です。公開前のステージング環境に、実務でよく見つかる2つの「置き忘れ」があります。設定ファイルのバックアップ(.env.bak)がファイル名の推測で読めてしまう問題と、画面のJavaScriptに内部API用のキーがそのまま書かれていて非公開APIを呼べてしまう問題を学びます。",
+    "requiredLevel": 3,
+    "flags": [
+      {
+        "id": "envbak",
+        "label": "裏課題1: 置き忘れた設定バックアップ(.env.bak)をファイル名の推測で見つける",
+        "sha256": "d3a5e15c702539b12f5708ae4d260a53158b8b203ba80698197f89d16a5bed3f"
+      },
+      {
+        "id": "jskey",
+        "label": "裏課題2: JavaScriptに書かれたキーで非公開の内部APIを呼び出す",
+        "sha256": "d3da1e69f04d1da442fa737bc12fe7aa452515cd2771a56f9627f958f72434cd"
+      }
+    ]
+  }
 }
