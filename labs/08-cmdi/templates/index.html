@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>OS コマンドインジェクション 演習ラボ</h1>
+<p>社内のインフラ担当者向けの診断ツールです。ホスト名か IP アドレスを入れると、<strong>このサーバーが ping コマンドを実行</strong>して、結果を表示します。</p>
+<ul>
+  <li><strong>課題1:</strong> ping 診断を使って、サーバーの中に置かれた<strong>秘密のファイル</strong>(フラグ)を読み出す</li>
+  <li><strong>課題2:</strong> 記号が禁止され、結果も表示されない<a href="/monitor">死活監視</a>から、<strong>通知 API のトークン</strong>(フラグ)を盗み出す</li>
+</ul>
+
+<form method="post">
+  <label for="host">診断するホスト</label>
+  <input type="text" id="host" name="host" placeholder="127.0.0.1" value="{{ result.host if result else '' }}" required>
+  <label style="display: inline-flex; gap: .3rem; align-items: center;">
+    <input type="checkbox" name="save" value="1"> 結果を診断レポートとして保存する
+  </label>
+  <br>
+  <button type="submit">ping を実行</button>
+</form>
+<p class="note">
+  💡 このサーバーは外部と通信できない場所にあるため、届くのは <code>127.0.0.1</code>(サーバー自身)や <code>localhost</code> などだけです。
+</p>
+
+{% if result %}
+<div class="card">
+  {% if result.error %}
+    <p class="error">{{ result.error }}</p>
+  {% else %}
+    <div class="note">実行したコマンド: <code>{{ result.command }}</code></div>
+    <p>{% if result.ok %}<span class="ok">✅ 応答がありました</span>{% else %}<span class="ng">❌ 応答がありませんでした</span>{% endif %}</p>
+    <pre>{{ result.output }}</pre>
+    {% if result.report %}<p class="note">レポートを保存しました: <a href="/reports/{{ result.report }}">/reports/{{ result.report }}</a></p>{% endif %}
+  {% endif %}
+</div>
+{% endif %}
+
+<h2>診断レポート</h2>
+<p class="note">レポートはサーバーの <code>/tmp/reports/</code> に保存され、<code>/reports/ファイル名</code> でダウンロードできます。</p>
+{% if reports %}
+<ul>
+  {% for r in reports %}<li><a href="/reports/{{ r }}">{{ r }}</a></li>{% endfor %}
+</ul>
+{% else %}
+<p class="note">(まだありません)</p>
+{% endif %}
+{% endblock %}

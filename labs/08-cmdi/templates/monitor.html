@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}死活監視 - A12 ネットワーク診断ツール(演習ラボ){% endblock %}
+{% block content %}
+<h1>死活監視</h1>
+<p>ホストが応答するかどうかだけを確かめます。ping の出力は表示しません。</p>
+<p class="note">
+  🔒 去年のセキュリティ診断の指摘を受けて、<code>;</code> <code>&amp;</code> <code>|</code> <code>`</code> を含む入力は受け付けないようにしました。<br>
+  📣 結果は通知 API に送ります。通知用のトークンは環境変数 <code>MONITOR_TOKEN</code> で渡しています(状態: {% if token_set %}設定済み ✅{% else %}未設定{% endif %})。
+</p>
+
+<form method="post">
+  <label for="host">監視するホスト</label>
+  <input type="text" id="host" name="host" placeholder="127.0.0.1" required>
+  <button type="submit">確認する</button>
+</form>
+
+<h2>確認の履歴</h2>
+{% if log %}
+<table>
+  <tr><th>時刻</th><th>ホスト</th><th>結果</th><th>所要時間</th></tr>
+  {% for e in log %}
+  <tr>
+    <td>{{ e.at }}</td>
+    <td class="host">{{ e.host }}</td>
+    {% if e.error %}
+      <td colspan="2" class="error">{{ e.error }}</td>
+    {% else %}
+      <td>{% if e.ok %}<span class="ok">応答あり</span>{% else %}<span class="ng">応答なし</span>{% endif %}</td>
+      <td>{{ "%.2f"|format(e.elapsed) }} 秒</td>
+    {% endif %}
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p class="note">(まだありません)</p>
+{% endif %}
+{% endblock %}

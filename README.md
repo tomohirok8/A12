@@ -81,6 +81,7 @@ docker compose up -d --build lab-auth   # 認証・セッション管理の不�
 docker compose up -d --build lab-idor   # アクセス制御の不備 (IDOR) → http://127.0.0.1:8005
 docker compose up -d --build lab-csrf   # CSRF → 銀行 http://127.0.0.1:8006 / 攻撃者のサイト http://127.0.0.1:8016
 docker compose up -d --build lab-ssrf   # SSRF → http://127.0.0.1:8007(内部サーバーは外から開けません)
+docker compose up -d --build lab-cmdi   # OS コマンドインジェクション → http://127.0.0.1:8008(外部と通信できない内部ネットワークで動きます)
 
 # 終わったらラボを破棄
 docker compose down

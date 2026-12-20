@@ -176,8 +176,67 @@ services:
     security_opt:
       - no-new-privileges:true
 
+  lab-cmdi:
+    build: ./labs/08-cmdi
+    # ⚠️ このラボは攻撃が成功すると任意のコマンドが動くので、外部と通信できない内部ネットワーク(cmdi-internal)だけに置きます。
+    #    ports はここに書かず、あなたのブラウザからは中継役(cmdi-gateway)を通して http://127.0.0.1:8008 で開きます。
+    networks:
+      - cmdi-internal
+    depends_on:
+      - cmdi-gateway
+    volumes:
+      # 防御編で app.py を手元で編集すると、コンテナ内に即反映されます
+      - ./labs/08-cmdi/app.py:/lab/app.py:ro
+    # 課題2のフラグ(死活監視の通知トークン)を環境変数で渡します。ネタバレになるのでファイルの中は見ないでください
+    env_file:
+      - ./labs/08-cmdi/secret/monitor.env
+    # 一般ユーザーのまま ping を使えるようにします(特権 CAP_NET_RAW を与えずに済む)
+    sysctls:
+      net.ipv4.ping_group_range: "0 2147483647"
+    read_only: true
+    tmpfs:
+      - /tmp
+    # 子プロセス(ping や、攻撃で動かしたコマンド)を片付けるため
+    init: true
+    # コマンドを大量に起動されてもパソコンが重くならないように、プロセス数とメモリに上限を付けます
+    pids_limit: 64
+    mem_limit: 256m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8008/healthz')"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
+  # ↓ OS コマンドインジェクション ラボの中継役。コマンドは実行せず、リクエストを lab-cmdi に受け渡すだけです。
+  cmdi-gateway:
+    build: ./labs/08-cmdi/gateway
+    ports:
+      - "127.0.0.1:8008:8008"
+    networks:
+      # default: あなたのブラウザから開くため / cmdi-internal: lab-cmdi とつながる
+      - default
+      - cmdi-internal
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8008/gateway-healthz')"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
 networks:
   # internal: true のネットワークは、外(ホストやインターネット)との出入りができません。
   # 「社外からは届かない社内ネットワーク」の代わりです。
   ssrf-internal:
+    internal: true
+  # OS コマンドインジェクション ラボ用。lab-cmdi はここにしかつながっていないので、
+  # 攻撃でコマンドが動いても、インターネットやあなたのパソコンの LAN には通信できません。
+  cmdi-internal:
     internal: true
