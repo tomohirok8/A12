@@ -43,8 +43,10 @@ def visit(path: str) -> dict:
 
             # 1. 管理者としてログイン
             # (ページを開かずにログインだけ行い、セッション Cookie をこのブラウザに保存する)
+            # (裏ステージでは BOT_LOGIN_PATH で、裏ステージのスタッフ用ログインを使います)
+            login_path = os.environ.get("BOT_LOGIN_PATH", "/login")
             res = context.request.post(
-                f"{BASE}/login",
+                f"{BASE}{login_path}",
                 form={"username": "admin", "password": os.environ["ADMIN_PASSWORD"]},
                 max_redirects=0,
             )

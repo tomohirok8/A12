@@ -1,0 +1,15 @@
+{% extends "ura/base.html" %}
+{% block content %}
+<h1>裏課題1: お知らせプレビュー</h1>
+<p>お知らせの文面を入力すると、掲載前の見た目を確認できます。<code>&lt;b&gt;</code> などの装飾タグが使えます。危険な文字列はフィルターで自動的に消します。</p>
+<form method="get">
+  <label for="msg">お知らせの文面</label>
+  <input type="text" id="msg" name="msg" value="{{ msg }}" autocomplete="off">
+  <button type="submit">プレビュー</button>
+</form>
+{% if msg %}
+  <h2>プレビュー</h2>
+  <div class="box">{{ html }}</div>
+  <p class="muted">フィルター後の HTML: <code>{{ html|string }}</code></p>
+{% endif %}
+{% endblock %}

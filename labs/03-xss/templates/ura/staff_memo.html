@@ -1,0 +1,10 @@
+{% extends "ura/base.html" %}
+{% block content %}
+<h1>スタッフ用メモ</h1>
+{% if flag %}
+<p>スタッフだけが読める引き継ぎメモです。</p>
+<p class="flag" id="memo">{{ flag }}</p>
+{% else %}
+<p class="error">スタッフとしてログインしていないため表示できません。</p>
+{% endif %}
+{% endblock %}
