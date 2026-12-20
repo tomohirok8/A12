@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "a12-tagkit"
+version = "0.3.0"
+description = "設定ファイルの «!タグ» を解決する小さなヘルパー(A12 演習ラボ用の架空ライブラリ)"
+requires-python = ">=3.10"
+license = "MIT"
+
+[tool.setuptools]
+packages = ["tagkit"]

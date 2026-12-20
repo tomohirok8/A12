@@ -7,4 +7,4 @@ set -e
 flask --app advisory_db run --host 0.0.0.0 --port 8019 --no-debugger &
 
 # DocShare(--reload: app.py を書き換えると自動で再起動します。防御編で使います)
-exec flask --app app run --host 0.0.0.0 --port 8009 --reload --no-debugger
+exec flask --app server run --host 0.0.0.0 --port 8009 --reload --no-debugger

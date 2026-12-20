@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "a12-yamlsafe"
+version = "1.0.0"
+description = "設定を読み込む小さなローダー(A12 演習ラボ用の架空ライブラリ)"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = ["a12-tagkit>=1.0.0"]
+
+[tool.setuptools]
+packages = ["yamlsafe"]

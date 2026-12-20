@@ -1,0 +1,2 @@
+a12-yamlsafe==0.6.0
+a12-tagkit==0.3.0

@@ -33,6 +33,15 @@ docker compose down                     # 停止・破棄(データは毎回初�
 
 `secret/` と `solution/` にはフラグと答えが書かれているので、終わるまで見ないでください(`packages/` の中は見てかまいません)。
 
+### 裏ステージ(学習アプリで本編クリア + Lv 12 で解放)
+
+`http://127.0.0.1:8009/ura/` に、新機能「プロファイルの読み込み」があります。「安全(safe)」をうたう設定ローダーを使っていますが、危険なタグを解決してしまい、その実体は**推移的依存**にあります。バージョンは本編と同じ模擬脆弱性DB(`http://127.0.0.1:8019/`)で調べられます。
+
+| 裏課題 | ゴール |
+|--------|--------|
+| 1 | 「安全」を名乗る `a12-yamlsafe` の `!include` タグで、サーバー上のファイル `/opt/docshare/ura/notes.txt` を読み出す |
+| 2 | 危険なタグの実体が**推移的依存** `a12-tagkit` にあることを突き止め、`!env` で環境変数 `URA_BUILD_TOKEN` を読み出す |
+
 ## 防御
 
 1. `requirements.txt` の `TODO(防御)` 1・2 を直し、作り直します
@@ -66,7 +75,10 @@ git checkout labs/09-deps/requirements.txt labs/09-deps/app.py           # 脆�
 |----------|------|
 | `app.py` | DocShare 本体。防御編で編集する |
 | `requirements.txt` | 使うライブラリとバージョン。防御編で編集する |
-| `packages/` | 社内パッケージ置き場(架空のライブラリ `safefiles`・`minijwt` の古い版と修正版、それぞれの CHANGELOG) |
+| `packages/` | 社内パッケージ置き場(架空のライブラリ `safefiles`・`minijwt` の古い版と修正版、CHANGELOG。裏ステージ用に `a12-yamlsafe`・`a12-tagkit` の 0.x と 1.0.0 も) |
+| `ura-requirements.txt` | 裏ステージが使う架空ライブラリ(`a12-yamlsafe` 0.6.0 / `a12-tagkit` 0.3.0) |
+| `server.py` | 起動用。本編(`app.py`)に裏ステージを足す |
+| `ura.py` | 裏ステージ(ネタバレ注意)。`app.py` は変更しない |
 | `advisories.json` | 模擬の脆弱性データベースのデータ |
 | `advisory_db.py`、`db_templates/` | 模擬の脆弱性データベースのサイト(脆弱にはしていない) |
 | `audit.py` | インストール済みのライブラリと脆弱性データベースを照らし合わせる監査ツール |
