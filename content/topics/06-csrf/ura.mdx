@@ -1,0 +1,73 @@
+## 舞台: A12 ネット銀行(追加機能)
+
+本編と同じ銀行に、送金の新機能が2つ増えました。開発者はどちらも「CSRF 対策をした」つもりです。
+
+```bash
+docker compose up -d --build lab-csrf   # 本編と同じ。裏ステージを追加したのでビルドし直します
+```
+
+銀行は <code>http://127.0.0.1:8006/ura/</code>、攻撃者のサイトは <code>http://127.0.0.1:8016/</code> です(本編と同じ)。本編と同じく、攻撃者のサイトで罠のページを書き、「アリスに送る」と被害者役のボット(銀行にログイン済みのアリス)がそのページを開きます。
+
+ゴールは本編と同じく、アリス(口座 1001)から攻撃者マロリー(口座 2001、<code>mallory</code> / <code>mallory-password</code>)へ送金させることです。成功したらマロリーでログインして <code>/ura/receipts</code> でフラグを確認します。
+
+<Callout type="warn">
+攻撃してよいのは、手元で起動したこのラボ(127.0.0.1)だけです。
+</Callout>
+
+## 裏課題1: 状態を変える GET
+
+**ゴール**: 「クイック送金」(<code>/ura/quickpay</code>)を使って、アリスからマロリーへ送金させる。
+
+この機能は「ワンクリックで送金」できる便利機能として、GET リクエストで送金します。
+
+### 考え方
+
+本編の防御では、フォーム(POST)に CSRF トークンを埋め込んで守りました。しかし**状態を変える操作を GET で実装**してしまうと、ページに隠しトークンを置く場所がありません。しかも GET は <code>&lt;img&gt;</code> や <code>&lt;iframe&gt;</code>、ただのリンクで簡単に発火し、SameSite=Lax の Cookie もトップレベルの GET では送られてしまいます。「GET は安全(副作用がない)」という HTTP の約束を破ると、CSRF 対策そのものが成り立ちません。
+
+<details>
+<summary>ヒント1: GET はどう発火させられる?</summary>
+
+ページを開いただけで GET が飛ぶ代表例が画像の読み込みです。<code>&lt;img src="..."&gt;</code> の src に銀行の URL を書くと、そのページを開いた人のブラウザが(ログイン Cookie 付きで)その URL を GET します。
+
+</details>
+
+<details>
+<summary>ヒント2: どんな URL を書く?</summary>
+
+クイック送金の URL は <code>/ura/quickpay?to=口座番号&amount=金額</code> です。自分(マロリー)でログインして一度使ってみると、URL の形が分かります。罠のページには、マロリーの口座あてに送金する URL を書きます。
+
+</details>
+
+## 裏課題2: double submit トークンの誤り
+
+**ゴール**: トークンで保護された「確定送金」(<code>/ura/pay</code>)を、罠のページから実行させる。
+
+この機能にはちゃんと CSRF トークンがあります。フォームの hidden と Cookie(<code>ura_csrf</code>)に同じトークンが入っていて、サーバーは「送られてきた値 == Cookie の値」を確かめます。これは **double submit cookie** と呼ばれる手法です。
+
+### 考え方
+
+double submit は「攻撃者は Cookie を読めないし書けない」という前提に立っています。ところが Cookie は**ポート番号で区別されません**。攻撃者のサイト(127.0.0.1:8016)から <code>127.0.0.1</code> 宛ての Cookie をセットすれば、それは銀行(127.0.0.1:8006)にも送られます。つまり攻撃者は「自分で決めた値」を Cookie にもフォームにも入れられるので、「2つが一致」の条件を自分で満たせてしまいます。トークンが**サーバー側のセッションと結びついていない**のが根本原因です。
+
+<details>
+<summary>ヒント1: 攻撃者が Cookie を書ける</summary>
+
+罠のページの JavaScript で <code>document.cookie = "ura_csrf=好きな値; path=/"</code> とすると、<code>127.0.0.1</code> 宛ての Cookie がセットされ、銀行への POST にも付きます(本物の攻撃でも、攻撃者が同じサイトのサブドメインを押さえていると同じことが起きます)。
+
+</details>
+
+<details>
+<summary>ヒント2: フォームと Cookie を同じ値にする</summary>
+
+Cookie に入れたのと同じ値を、フォームの hidden <code>csrf_token</code> にも入れて POST します。サーバーは「送信値 == Cookie」しか見ないので、両方が攻撃者の決めた同じ値なら通ってしまいます。あとは本編の振込フォームと同じ要領で、自動送信する罠のページを作ります。
+
+</details>
+
+## 防御: 何を直せばよかったのか
+
+- **状態を変える操作は必ず POST(など)にする**: GET は「読み取り専用・副作用なし」を守ります。そのうえで POST に CSRF 対策(トークンや SameSite、Origin 確認)を付けます。
+- **CSRF トークンはセッションに結びつける**: サーバー側のセッションに保存した乱数と、送られてきたトークンを突き合わせます(本編の <code>verify_csrf</code> はこの形)。「送信値 == Cookie」だけの double submit は、攻撃者が Cookie を書ける状況では破れます。使うなら、トークンに HMAC 署名を付けてサーバーだけが作れるようにします。
+- **多層防御**: <code>SameSite=Lax/Strict</code> Cookie、重要操作での Origin/Referer 確認、再認証(パスワード再入力)を重ねます。ただし SameSite は「サイト」単位(ポートは無視)なので、同一サイト内の別ポート・サブドメインからの攻撃は防げないことに注意します。
+
+<Callout type="point">
+裏ステージのコードは <code>labs/06-csrf/ura.py</code> にあります。クリアしたら、<code>quickpay</code>(GET で副作用)と <code>pay</code>(トークンの確かめ方)のどこが原因だったかを探し、本編の <code>verify_csrf</code> と比べてみましょう。
+</Callout>

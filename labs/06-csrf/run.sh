@@ -14,4 +14,4 @@ export VICTIM_PASSWORD
 flask --app attacker run --host 0.0.0.0 --port 8016 --no-debugger &
 
 # 銀行(--reload: app.py を書き換えると自動で再起動します。防御編で使います)
-exec flask --app app run --host 0.0.0.0 --port 8006 --reload --no-debugger
+exec flask --app server run --host 0.0.0.0 --port 8006 --reload --no-debugger

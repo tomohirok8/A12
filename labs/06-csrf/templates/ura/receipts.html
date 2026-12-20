@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>入金確認</h1>
+{% if flag_get %}
+<h2>💰 クイック送金での入金を確認(裏課題1)</h2>
+<p class="flag">{{ flag_get }}</p>
+{% endif %}
+{% if flag_double %}
+<h2>💰 確定送金での入金を確認(裏課題2)</h2>
+<p class="flag">{{ flag_double }}</p>
+{% endif %}
+{% if not flag_get and not flag_double %}
+<p class="muted">アリス(口座 1001)からマロリー(口座 2001)への送金が記録されると、ここにフラグが出ます。</p>
+{% endif %}
+<h2>取引履歴</h2>
+<table>
+  <tr><th>時刻</th><th>内容</th><th class="num">金額</th><th>メモ</th></tr>
+  {% for t in history %}
+  <tr>
+    <td>{{ t.time }}</td>
+    {% if t['from'] == user.account %}
+      <td>{{ names[t['to']] }}({{ t['to'] }})へ振込</td><td class="num">-{{ "{:,}".format(t.amount) }}</td>
+    {% else %}
+      <td>{{ names[t['from']] }}({{ t['from'] }})から入金</td><td class="num">+{{ "{:,}".format(t.amount) }}</td>
+    {% endif %}
+    <td>{{ t.memo }}</td>
+  </tr>
+  {% else %}<tr><td colspan="4">取引はまだありません。</td></tr>{% endfor %}
+</table>
+{% endblock %}
