@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>パスワード再設定</h1>
+{% if sent %}
+  <p class="ok">アカウントがあれば、登録されたメールアドレスに再設定の URL を送信しました。</p>
+{% else %}
+<form method="post">
+  <label>ユーザー名 <input type="text" name="username"></label>
+  <button type="submit">再設定の URL を送る</button>
+</form>
+{% endif %}
+{% endblock %}

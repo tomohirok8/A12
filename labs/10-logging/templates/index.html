@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>社内ポータル TeamDesk</h1>
+<div class="card">
+  <h2>お知らせ</h2>
+  <ul>
+    <li>11/21 未明に、社外からの不正ログインの疑いがありました。セキュリティ担当は<a href="/incident">インシデント調査</a>をお願いします。</li>
+    <li>パスワードを忘れた方は、<a href="/forgot">パスワード再設定</a>から申し込んでください。</li>
+  </ul>
+</div>
+{% if not g.user %}
+<p class="note">セキュリティ担当のアカウント: <code>analyst</code> / <code>analyst-password</code></p>
+{% endif %}
+{% endblock %}

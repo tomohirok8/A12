@@ -11,7 +11,7 @@ export const curriculum: CurriculumItem[] = [
   { number: 7, title: "SSRF", slug: "ssrf" },
   { number: 8, title: "OS コマンドインジェクション", slug: "cmdi" },
   { number: 9, title: "脆弱な依存ライブラリ", slug: "deps" },
-  { number: 10, title: "ログと監視" },
+  { number: 10, title: "ログと監視", slug: "logging" },
 ];
 
 export const steps = [

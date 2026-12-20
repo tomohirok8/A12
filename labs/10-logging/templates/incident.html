@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>インシデント調査</h1>
+<p>11/21 未明に、社外から社内ポータルに不正ログインされた疑いがあります。
+ログ <a href="/incident/log"><code>incident-2026-11.log</code></a> を調べて、下の 3 つを報告してください。</p>
+<div class="card">
+<form method="post">
+  <label>攻撃元の IP アドレス <input type="text" name="ip" placeholder="例: 198.51.100.1"></label>
+  <label>乗っ取られた(ログインに成功された)アカウント <input type="text" name="account" placeholder="例: tanaka"></label>
+  <label>攻撃の種類
+    <select name="kind">
+      <option value="">選んでください</option>
+      <option value="bruteforce">総当たり攻撃(1 つのアカウントに、たくさんのパスワードを試す)</option>
+      <option value="spray">パスワードスプレー(よくあるパスワードを、たくさんのアカウントに順に試す)</option>
+      <option value="stuffing">パスワードリスト攻撃(他のサイトから漏れたユーザー名とパスワードの組を試す)</option>
+      <option value="sqli">SQL インジェクション</option>
+    </select>
+  </label>
+  <button type="submit">報告する</button>
+</form>
+</div>
+{% if result %}
+  {% if result.ok %}
+    <p class="ok">報告を受け付けました。3 つとも正しい調査結果です。</p>
+    <p class="flag">{{ result.flag }}</p>
+  {% else %}
+    <p class="error">まだ違うところがあります: {{ result.wrong | join("、") }}</p>
+  {% endif %}
+{% endif %}
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>監視アラート</h1>
+<p class="note">監視のルールに当てはまるできごとがあると、ここにアラートが出ます。</p>
+{% if alerts %}
+<table>
+  <tr><th>時刻</th><th>種類</th><th>アクセス元</th><th>内容</th></tr>
+  {% for a in alerts %}
+  <tr><td>{{ a.time }}</td><td><code>{{ a.kind }}</code></td><td>{{ a.ip }}</td><td>{{ a.detail }}</td></tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>アラートはありません。</p>
+{% endif %}
+{% endblock %}

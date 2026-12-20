@@ -1,0 +1,232 @@
+# 社内ポータル TeamDesk 認証・アクセスログ(2026-11-19〜2026-11-21 抜粋)
+# 時刻は日本時間。ip はアクセス元。10.20.x.x は社内ネットワーク
+2026-11-19 08:04:15 INFO event=login_success user=kato ip=10.20.5.157
+2026-11-19 08:10:29 INFO event=login_success user=kimura ip=10.20.9.200
+2026-11-19 08:22:50 INFO event=login_success user=tanaka ip=10.20.4.146
+2026-11-19 08:25:29 INFO event=page_view user=kimura ip=10.20.9.200 path=/schedule
+2026-11-19 08:30:53 INFO event=login_success user=ito ip=10.20.3.46
+2026-11-19 08:31:37 INFO event=login_success user=sasaki ip=10.20.6.142
+2026-11-19 08:33:31 INFO event=login_success user=yoshida ip=10.20.3.110
+2026-11-19 08:36:55 INFO event=login_success user=takahashi ip=10.20.7.115
+2026-11-19 08:45:37 INFO event=page_view user=sasaki ip=10.20.6.142 path=/schedule
+2026-11-19 08:47:27 INFO event=login_success user=sato ip=10.20.9.242
+2026-11-19 08:49:50 INFO event=page_view user=tanaka ip=10.20.4.146 path=/expenses/new
+2026-11-19 08:55:47 INFO event=login_success user=yamada ip=10.20.8.164
+2026-11-19 09:00:24 INFO event=login_failure user=watanabe ip=10.20.7.233
+2026-11-19 09:00:43 INFO event=login_success user=watanabe ip=10.20.7.233
+2026-11-19 09:06:29 INFO event=page_view user=kimura ip=10.20.9.200 path=/expenses/new
+2026-11-19 09:08:55 INFO event=page_view user=takahashi ip=10.20.7.115 path=/expenses
+2026-11-19 09:10:27 INFO event=page_view user=sato ip=10.20.9.242 path=/files/manual.pdf
+2026-11-19 09:16:45 INFO event=login_success user=inoue ip=10.20.9.142
+2026-11-19 09:16:53 INFO event=page_view user=ito ip=10.20.3.46 path=/schedule
+2026-11-19 09:19:33 INFO event=login_success user=kobayashi ip=10.20.9.101
+2026-11-19 09:24:08 INFO event=login_success user=shimizu ip=10.20.3.46
+2026-11-19 09:28:15 INFO event=page_view user=kato ip=10.20.5.157 path=/expenses/new
+2026-11-19 09:29:48 INFO event=login_failure user=suzuki ip=10.20.2.115
+2026-11-19 09:29:57 INFO event=login_success user=suzuki ip=10.20.2.115
+2026-11-19 09:32:45 INFO event=page_view user=inoue ip=10.20.9.142 path=/expenses
+2026-11-19 09:33:31 INFO event=page_view user=yoshida ip=10.20.3.110 path=/notices
+2026-11-19 09:40:45 INFO event=page_view user=inoue ip=10.20.9.142 path=/expenses
+2026-11-19 09:50:28 INFO event=login_success user=nakamura ip=10.20.9.174
+2026-11-19 09:51:17 INFO event=login_failure user=yamamoto ip=10.20.4.37
+2026-11-19 09:51:27 INFO event=login_success user=yamamoto ip=10.20.4.37
+2026-11-19 09:54:37 INFO event=page_view user=sasaki ip=10.20.6.142 path=/expenses/new
+2026-11-19 09:54:58 INFO event=login_success user=matsumoto ip=10.20.2.13
+2026-11-19 09:55:30 INFO event=login_success user=hayashi ip=10.20.5.201
+2026-11-19 09:57:28 INFO event=page_view user=nakamura ip=10.20.9.174 path=/expenses
+2026-11-19 10:00:53 INFO event=page_view user=ito ip=10.20.3.46 path=/notices
+2026-11-19 10:11:15 INFO event=page_view user=kato ip=10.20.5.157 path=/files/manual.pdf
+2026-11-19 10:13:28 INFO event=page_view user=nakamura ip=10.20.9.174 path=/files/manual.pdf
+2026-11-19 10:14:29 INFO event=page_view user=kimura ip=10.20.9.200 path=/expenses
+2026-11-19 10:16:28 INFO event=page_view user=nakamura ip=10.20.9.174 path=/schedule
+2026-11-19 10:19:33 INFO event=page_view user=kobayashi ip=10.20.9.101 path=/schedule
+2026-11-19 10:19:47 INFO event=page_view user=yamada ip=10.20.8.164 path=/expenses/new
+2026-11-19 10:22:43 INFO event=page_view user=watanabe ip=10.20.7.233 path=/schedule
+2026-11-19 10:23:08 INFO event=page_view user=shimizu ip=10.20.3.46 path=/files/manual.pdf
+2026-11-19 10:41:57 INFO event=page_view user=suzuki ip=10.20.2.115 path=/notices
+2026-11-19 10:45:58 INFO event=page_view user=matsumoto ip=10.20.2.13 path=/schedule
+2026-11-19 10:56:31 INFO event=page_view user=yoshida ip=10.20.3.110 path=/expenses/new
+2026-11-19 11:04:30 INFO event=page_view user=hayashi ip=10.20.5.201 path=/expenses
+2026-11-19 11:08:45 INFO event=page_view user=inoue ip=10.20.9.142 path=/expenses/new
+2026-11-19 11:13:27 INFO event=page_view user=yamamoto ip=10.20.4.37 path=/files/manual.pdf
+2026-11-19 11:17:30 INFO event=page_view user=hayashi ip=10.20.5.201 path=/expenses/new
+2026-11-19 11:23:15 INFO event=page_view user=kato ip=10.20.5.157 path=/schedule
+2026-11-19 11:30:27 INFO event=page_view user=yamamoto ip=10.20.4.37 path=/expenses
+2026-11-19 11:34:47 INFO event=page_view user=yamada ip=10.20.8.164 path=/schedule
+2026-11-19 11:57:58 INFO event=page_view user=matsumoto ip=10.20.2.13 path=/expenses/new
+2026-11-19 11:59:27 INFO event=page_view user=yamamoto ip=10.20.4.37 path=/schedule
+2026-11-19 12:08:27 INFO event=page_view user=yamamoto ip=10.20.4.37 path=/notices
+2026-11-19 13:02:58 INFO event=page_view user=matsumoto ip=10.20.2.13 path=/expenses/new
+2026-11-19 13:06:58 INFO event=page_view user=matsumoto ip=10.20.2.13 path=/expenses
+2026-11-19 14:49:50 INFO event=logout user=tanaka ip=10.20.4.146
+2026-11-19 15:10:27 INFO event=logout user=sato ip=10.20.9.242
+2026-11-19 16:16:28 INFO event=logout user=nakamura ip=10.20.9.174
+2026-11-19 16:19:33 INFO event=logout user=kobayashi ip=10.20.9.101
+2026-11-19 16:41:57 INFO event=logout user=suzuki ip=10.20.2.115
+2026-11-19 17:08:45 INFO event=logout user=inoue ip=10.20.9.142
+2026-11-19 17:08:55 INFO event=logout user=takahashi ip=10.20.7.115
+2026-11-19 17:54:37 INFO event=logout user=sasaki ip=10.20.6.142
+2026-11-19 17:56:31 INFO event=logout user=yoshida ip=10.20.3.110
+2026-11-19 18:17:30 INFO event=logout user=hayashi ip=10.20.5.201
+2026-11-19 18:34:47 INFO event=logout user=yamada ip=10.20.8.164
+2026-11-19 19:00:53 INFO event=logout user=ito ip=10.20.3.46
+2026-11-19 19:14:29 INFO event=logout user=kimura ip=10.20.9.200
+2026-11-19 19:22:43 INFO event=logout user=watanabe ip=10.20.7.233
+2026-11-19 19:23:08 INFO event=logout user=shimizu ip=10.20.3.46
+2026-11-19 19:23:15 INFO event=logout user=kato ip=10.20.5.157
+2026-11-19 21:08:27 INFO event=logout user=yamamoto ip=10.20.4.37
+2026-11-19 22:06:58 INFO event=logout user=matsumoto ip=10.20.2.13
+2026-11-20 08:01:37 INFO event=login_success user=sato ip=10.20.9.242
+2026-11-20 08:07:59 INFO event=login_success user=watanabe ip=10.20.7.233
+2026-11-20 08:08:16 INFO event=login_success user=kimura ip=10.20.9.200
+2026-11-20 08:12:59 INFO event=page_view user=watanabe ip=10.20.7.233 path=/files/manual.pdf
+2026-11-20 08:14:18 INFO event=login_success user=sasaki ip=10.20.6.142
+2026-11-20 08:18:16 INFO event=page_view user=kimura ip=10.20.9.200 path=/notices
+2026-11-20 08:23:18 INFO event=page_view user=sasaki ip=10.20.6.142 path=/files/manual.pdf
+2026-11-20 08:24:18 INFO event=login_success user=yamamoto ip=10.20.4.37
+2026-11-20 08:24:43 INFO event=login_success user=takahashi ip=10.20.7.115
+2026-11-20 08:26:53 INFO event=login_success user=suzuki ip=10.20.2.115
+2026-11-20 08:28:43 INFO event=page_view user=takahashi ip=10.20.7.115 path=/schedule
+2026-11-20 08:29:44 INFO event=login_success user=kato ip=10.20.5.157
+2026-11-20 08:32:59 INFO event=page_view user=watanabe ip=10.20.7.233 path=/files/manual.pdf
+2026-11-20 08:34:37 INFO event=page_view user=sato ip=10.20.9.242 path=/schedule
+2026-11-20 08:37:42 INFO event=login_success user=kobayashi ip=10.20.9.101
+2026-11-20 08:40:18 INFO event=page_view user=sasaki ip=10.20.6.142 path=/files/manual.pdf
+2026-11-20 08:42:47 INFO event=login_success user=tanaka ip=10.20.4.146
+2026-11-20 08:54:20 INFO event=login_success user=ito ip=10.20.3.46
+2026-11-20 08:55:12 INFO event=login_failure user=inoue ip=10.20.9.142
+2026-11-20 08:55:26 INFO event=login_success user=inoue ip=10.20.9.142
+2026-11-20 08:59:16 INFO event=page_view user=kimura ip=10.20.9.200 path=/expenses
+2026-11-20 09:01:04 INFO event=login_success user=hayashi ip=10.20.5.201
+2026-11-20 09:04:07 INFO event=login_success user=matsumoto ip=10.20.2.13
+2026-11-20 09:09:16 INFO event=page_view user=kimura ip=10.20.9.200 path=/expenses
+2026-11-20 09:09:37 INFO event=page_view user=sato ip=10.20.9.242 path=/files/manual.pdf
+2026-11-20 09:12:00 INFO event=login_failure user=kimura ip=10.20.9.200
+2026-11-20 09:12:20 INFO event=login_failure user=kimura ip=10.20.9.200
+2026-11-20 09:12:40 INFO event=login_failure user=kimura ip=10.20.9.200
+2026-11-20 09:13:00 INFO event=login_failure user=kimura ip=10.20.9.200
+2026-11-20 09:13:35 INFO event=password_reset_request user=kimura ip=10.20.9.200
+2026-11-20 09:13:44 INFO event=page_view user=kato ip=10.20.5.157 path=/files/manual.pdf
+2026-11-20 09:21:59 INFO event=login_failure user=nakamura ip=10.20.9.174
+2026-11-20 09:22:22 INFO event=login_success user=nakamura ip=10.20.9.174
+2026-11-20 09:37:43 INFO event=page_view user=takahashi ip=10.20.7.115 path=/schedule
+2026-11-20 09:39:18 INFO event=page_view user=yamamoto ip=10.20.4.37 path=/expenses/new
+2026-11-20 09:41:35 INFO event=login_success user=yoshida ip=10.20.3.110
+2026-11-20 09:43:59 INFO event=page_view user=watanabe ip=10.20.7.233 path=/expenses/new
+2026-11-20 09:48:47 INFO event=page_view user=tanaka ip=10.20.4.146 path=/expenses
+2026-11-20 09:49:15 INFO event=login_success user=yamada ip=10.20.8.164
+2026-11-20 09:50:26 INFO event=page_view user=inoue ip=10.20.9.142 path=/expenses
+2026-11-20 09:50:53 INFO event=page_view user=suzuki ip=10.20.2.115 path=/expenses
+2026-11-20 09:55:39 INFO event=login_success user=shimizu ip=10.20.3.46
+2026-11-20 09:57:18 INFO event=page_view user=sasaki ip=10.20.6.142 path=/notices
+2026-11-20 09:57:42 INFO event=page_view user=kobayashi ip=10.20.9.101 path=/schedule
+2026-11-20 10:04:22 INFO event=page_view user=nakamura ip=10.20.9.174 path=/expenses
+2026-11-20 10:10:04 INFO event=page_view user=hayashi ip=10.20.5.201 path=/schedule
+2026-11-20 10:16:07 INFO event=page_view user=matsumoto ip=10.20.2.13 path=/files/manual.pdf
+2026-11-20 10:18:39 INFO event=page_view user=shimizu ip=10.20.3.46 path=/expenses
+2026-11-20 10:19:37 INFO event=page_view user=sato ip=10.20.9.242 path=/expenses
+2026-11-20 10:20:20 INFO event=page_view user=ito ip=10.20.3.46 path=/notices
+2026-11-20 10:25:07 INFO event=page_view user=matsumoto ip=10.20.2.13 path=/notices
+2026-11-20 10:26:35 INFO event=page_view user=yoshida ip=10.20.3.110 path=/expenses/new
+2026-11-20 10:32:07 INFO event=page_view user=matsumoto ip=10.20.2.13 path=/expenses/new
+2026-11-20 10:40:20 INFO event=page_view user=ito ip=10.20.3.46 path=/files/manual.pdf
+2026-11-20 10:49:15 INFO event=page_view user=yamada ip=10.20.8.164 path=/expenses
+2026-11-20 10:55:22 INFO event=page_view user=nakamura ip=10.20.9.174 path=/files/manual.pdf
+2026-11-20 10:58:42 INFO event=page_view user=kobayashi ip=10.20.9.101 path=/files/manual.pdf
+2026-11-20 11:03:59 INFO event=page_view user=watanabe ip=10.20.7.233 path=/schedule
+2026-11-20 11:08:18 INFO event=page_view user=yamamoto ip=10.20.4.37 path=/notices
+2026-11-20 11:10:20 INFO event=page_view user=ito ip=10.20.3.46 path=/files/manual.pdf
+2026-11-20 11:11:53 INFO event=page_view user=suzuki ip=10.20.2.115 path=/expenses/new
+2026-11-20 11:24:39 INFO event=page_view user=shimizu ip=10.20.3.46 path=/notices
+2026-11-20 11:29:37 INFO event=page_view user=sato ip=10.20.9.242 path=/schedule
+2026-11-20 11:35:18 INFO event=page_view user=yamamoto ip=10.20.4.37 path=/expenses
+2026-11-20 11:42:42 INFO event=page_view user=kobayashi ip=10.20.9.101 path=/expenses
+2026-11-20 11:46:20 INFO event=page_view user=ito ip=10.20.3.46 path=/expenses
+2026-11-20 12:12:39 INFO event=page_view user=shimizu ip=10.20.3.46 path=/schedule
+2026-11-20 13:22:39 INFO event=page_view user=shimizu ip=10.20.3.46 path=/notices
+2026-11-20 15:09:16 INFO event=logout user=kimura ip=10.20.9.200
+2026-11-20 15:50:26 INFO event=logout user=inoue ip=10.20.9.142
+2026-11-20 16:57:18 INFO event=logout user=sasaki ip=10.20.6.142
+2026-11-20 17:29:37 INFO event=logout user=sato ip=10.20.9.242
+2026-11-20 17:55:22 INFO event=logout user=nakamura ip=10.20.9.174
+2026-11-20 18:03:59 INFO event=logout user=watanabe ip=10.20.7.233
+2026-11-20 18:13:44 INFO event=logout user=kato ip=10.20.5.157
+2026-11-20 18:26:35 INFO event=logout user=yoshida ip=10.20.3.110
+2026-11-20 18:35:18 INFO event=logout user=yamamoto ip=10.20.4.37
+2026-11-20 18:37:43 INFO event=logout user=takahashi ip=10.20.7.115
+2026-11-20 18:46:20 INFO event=logout user=ito ip=10.20.3.46
+2026-11-20 18:48:47 INFO event=logout user=tanaka ip=10.20.4.146
+2026-11-20 18:49:15 INFO event=logout user=yamada ip=10.20.8.164
+2026-11-20 19:10:04 INFO event=logout user=hayashi ip=10.20.5.201
+2026-11-20 19:11:53 INFO event=logout user=suzuki ip=10.20.2.115
+2026-11-20 19:22:39 INFO event=logout user=shimizu ip=10.20.3.46
+2026-11-20 19:32:07 INFO event=logout user=matsumoto ip=10.20.2.13
+2026-11-20 19:42:42 INFO event=logout user=kobayashi ip=10.20.9.101
+2026-11-21 03:03:05 INFO event=login_failure user=tanaka ip=203.0.113.77
+2026-11-21 03:03:13 INFO event=login_failure user=suzuki ip=203.0.113.77
+2026-11-21 03:03:17 INFO event=login_failure user=takahashi ip=203.0.113.77
+2026-11-21 03:03:25 INFO event=login_failure user=ito ip=203.0.113.77
+2026-11-21 03:03:33 INFO event=login_failure user=watanabe ip=203.0.113.77
+2026-11-21 03:03:41 INFO event=login_failure user=yamamoto ip=203.0.113.77
+2026-11-21 03:03:47 INFO event=login_failure user=nakamura ip=203.0.113.77
+2026-11-21 03:03:53 INFO event=login_failure user=kobayashi ip=203.0.113.77
+2026-11-21 03:03:58 INFO event=login_failure user=kato ip=203.0.113.77
+2026-11-21 03:04:03 INFO event=login_failure user=yoshida ip=203.0.113.77
+2026-11-21 03:04:12 INFO event=login_failure user=yamada ip=203.0.113.77
+2026-11-21 03:04:18 INFO event=login_failure user=sasaki ip=203.0.113.77
+2026-11-21 03:04:23 INFO event=login_failure user=matsumoto ip=203.0.113.77
+2026-11-21 03:04:29 INFO event=login_failure user=inoue ip=203.0.113.77
+2026-11-21 03:04:35 INFO event=login_failure user=kimura ip=203.0.113.77
+2026-11-21 03:04:40 INFO event=login_failure user=hayashi ip=203.0.113.77
+2026-11-21 03:04:44 INFO event=login_failure user=shimizu ip=203.0.113.77
+2026-11-21 03:04:49 INFO event=login_failure user=sato ip=203.0.113.77
+2026-11-21 03:04:55 INFO event=login_failure user=admin ip=203.0.113.77
+2026-11-21 03:05:00 INFO event=login_failure user=test ip=203.0.113.77
+2026-11-21 03:05:05 INFO event=login_failure user=guest ip=203.0.113.77
+2026-11-21 03:05:12 INFO event=login_failure user=tanaka ip=203.0.113.77
+2026-11-21 03:05:21 INFO event=login_failure user=suzuki ip=203.0.113.77
+2026-11-21 03:05:27 INFO event=login_failure user=takahashi ip=203.0.113.77
+2026-11-21 03:05:31 INFO event=login_failure user=ito ip=203.0.113.77
+2026-11-21 03:05:40 INFO event=login_failure user=watanabe ip=203.0.113.77
+2026-11-21 03:05:48 INFO event=login_failure user=yamamoto ip=203.0.113.77
+2026-11-21 03:05:57 INFO event=login_failure user=nakamura ip=203.0.113.77
+2026-11-21 03:06:04 INFO event=login_failure user=kobayashi ip=203.0.113.77
+2026-11-21 03:06:09 INFO event=login_failure user=kato ip=203.0.113.77
+2026-11-21 03:06:18 INFO event=login_failure user=yoshida ip=203.0.113.77
+2026-11-21 03:06:25 INFO event=login_failure user=yamada ip=203.0.113.77
+2026-11-21 03:06:32 INFO event=login_failure user=sasaki ip=203.0.113.77
+2026-11-21 03:06:40 INFO event=login_failure user=matsumoto ip=203.0.113.77
+2026-11-21 03:06:45 INFO event=login_failure user=inoue ip=203.0.113.77
+2026-11-21 03:06:54 INFO event=login_failure user=kimura ip=203.0.113.77
+2026-11-21 03:07:01 INFO event=login_failure user=hayashi ip=203.0.113.77
+2026-11-21 03:07:09 INFO event=login_failure user=shimizu ip=203.0.113.77
+2026-11-21 03:07:15 INFO event=login_failure user=sato ip=203.0.113.77
+2026-11-21 03:07:20 INFO event=login_failure user=admin ip=203.0.113.77
+2026-11-21 03:07:25 INFO event=login_failure user=test ip=203.0.113.77
+2026-11-21 03:07:33 INFO event=login_failure user=guest ip=203.0.113.77
+2026-11-21 03:07:42 INFO event=login_failure user=tanaka ip=203.0.113.77
+2026-11-21 03:07:50 INFO event=login_failure user=suzuki ip=203.0.113.77
+2026-11-21 03:07:54 INFO event=login_failure user=takahashi ip=203.0.113.77
+2026-11-21 03:08:02 INFO event=login_failure user=ito ip=203.0.113.77
+2026-11-21 03:08:06 INFO event=login_failure user=watanabe ip=203.0.113.77
+2026-11-21 03:08:11 INFO event=login_failure user=yamamoto ip=203.0.113.77
+2026-11-21 03:08:18 INFO event=login_failure user=nakamura ip=203.0.113.77
+2026-11-21 03:08:23 INFO event=login_failure user=kobayashi ip=203.0.113.77
+2026-11-21 03:08:32 INFO event=login_failure user=kato ip=203.0.113.77
+2026-11-21 03:08:40 INFO event=login_failure user=yoshida ip=203.0.113.77
+2026-11-21 03:08:45 INFO event=login_failure user=yamada ip=203.0.113.77
+2026-11-21 03:08:51 INFO event=login_failure user=sasaki ip=203.0.113.77
+2026-11-21 03:08:59 INFO event=login_failure user=matsumoto ip=203.0.113.77
+2026-11-21 03:09:05 INFO event=login_failure user=inoue ip=203.0.113.77
+2026-11-21 03:09:13 INFO event=login_failure user=kimura ip=203.0.113.77
+2026-11-21 03:09:18 INFO event=login_failure user=hayashi ip=203.0.113.77
+2026-11-21 03:09:26 INFO event=login_failure user=shimizu ip=203.0.113.77
+2026-11-21 03:09:35 INFO event=login_success user=sato ip=203.0.113.77
+2026-11-21 03:09:55 INFO event=page_view user=sato ip=203.0.113.77 path=/notices
+2026-11-21 03:10:27 INFO event=page_view user=sato ip=203.0.113.77 path=/expenses
+2026-11-21 03:11:33 INFO event=page_view user=sato ip=203.0.113.77 path=/admin/users status=403
+2026-11-21 03:12:15 INFO event=page_view user=sato ip=203.0.113.77 path=/export/customers.csv
+2026-11-21 03:13:06 INFO event=page_view user=sato ip=203.0.113.77 path=/export/customers.csv?page=2
+2026-11-21 03:13:43 INFO event=page_view user=sato ip=203.0.113.77 path=/export/customers.csv?page=3
+2026-11-21 03:14:50 INFO event=page_view user=sato ip=203.0.113.77 path=/export/employees.csv
+2026-11-21 03:16:50 INFO event=logout user=sato ip=203.0.113.77
