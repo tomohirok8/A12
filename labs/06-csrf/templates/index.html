@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>CSRF 演習ラボ</h1>
+<p>小さなネット銀行です。ログインした利用者は、振込と登録情報(メールアドレス)の変更ができます。</p>
+<table>
+  <tr><th>立場</th><th>名前</th><th>ユーザー名 / パスワード</th><th>口座番号</th></tr>
+  <tr><td>あなた(攻撃者)</td><td>マロリー</td><td><code>mallory</code> / <code>mallory-password</code></td><td>2001</td></tr>
+  <tr><td>被害者</td><td>アリス</td><td><code>alice</code> / (起動のたびにランダム。分かりません)</td><td>1001</td></tr>
+</table>
+<p>アリスはこの銀行にログインしたまま、ときどきメールで届いたリンクを開きます。あなたは
+  <a href="http://127.0.0.1:8016/">攻撃者のサイト(127.0.0.1:8016)</a> に罠のページを置き、そのリンクをアリスに送れます。</p>
+<ul>
+  <li><strong>課題1:</strong> 罠のページを開いたアリスのブラウザに、<strong>マロリーの口座(2001)への振込</strong>をさせる。マロリーのマイページにフラグが出ます</li>
+  <li><strong>課題2:</strong> 罠のページで<strong>アリスの登録メールアドレスを攻撃者のものに変え</strong>、パスワード再設定を悪用してアリスのアカウントを乗っ取る。アリスのマイページにフラグがあります</li>
+</ul>
+<h2>ラボを初期化</h2>
+<p>残高・取引履歴・パスワード・メールアドレスを、すべて起動したときの状態に戻します(ログインも切れます)。</p>
+<form method="post" action="{{ url_for('lab_reset') }}"><button type="submit">ラボを初期化</button></form>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>罠のページを書く</h1>
+{% if request.args.get("saved") %}<p class="ok">保存しました: <a href="{{ url_for('trap', name=name) }}" target="_blank">{{ origin }}/t/{{ name }}</a></p>{% endif %}
+<p>HTML を書いて保存すると、<code>{{ origin }}/t/&lt;名前&gt;</code> で公開されます。
+  自分のブラウザで開いて試すことも、<a href="{{ url_for('send') }}">アリスに送る</a>こともできます。</p>
+<p>保存済み:
+  {% for n in names %}<a href="{{ url_for('index', name=n) }}">{{ n }}</a>{% if not loop.last %}、{% endif %}{% endfor %}</p>
+<form method="post" action="{{ url_for('save') }}">
+  <label for="name">名前(英小文字・数字・ハイフン)</label>
+  <input type="text" id="name" name="name" value="{{ name }}" autocomplete="off">
+  <label for="html">HTML</label>
+  <textarea id="html" name="html" spellcheck="false">{{ html }}</textarea>
+  <button type="submit">保存する</button>
+</form>
+{% endblock %}

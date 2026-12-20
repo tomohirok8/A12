@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>アリスにリンクを送る</h1>
+<p>「お得なキャンペーンのお知らせ」のようなメールにリンクを書いて、アリスに送ったつもりになります。
+  アリスは<strong>銀行にログインしたまま</strong>のブラウザでリンクを開き、数秒ほどページを眺めます。</p>
+<form method="post">
+  <label for="url">送るリンク(このサイトのページだけ)</label>
+  <input type="text" id="url" name="url" value="{{ url }}" autocomplete="off">
+  <button type="submit">アリスに送る</button>
+</form>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+{% if result %}
+  <h2>結果</h2>
+  {% if not result.ok %}
+    <p class="error" id="result" data-ok="0">アリスのブラウザでエラーが起きました: {{ result.error }}</p>
+  {% else %}
+    <p id="result" data-ok="1" data-count="{{ result.requests|length }}">アリスはリンクを開きました。そのあいだにアリスのブラウザが銀行へ送ったリクエスト: {{ result.requests|length }} 件</p>
+    {% if result.requests %}
+    <table>
+      <tr><th>メソッド</th><th>パス</th><th>応答</th><th>送った本文</th></tr>
+      {% for r in result.requests %}
+      <tr><td>{{ r.method }}</td><td><code>{{ r.path }}</code></td><td>{{ r.status }}</td><td><code>{{ r.body }}</code></td></tr>
+      {% endfor %}
+    </table>
+    <p>アリスのブラウザは、銀行へのリクエストに<strong>アリスのログイン Cookie を自動で付けて</strong>送っています。
+      攻撃者には応答の中身は読めませんが、振込や設定変更は実行されているかもしれません。</p>
+    {% endif %}
+  {% endif %}
+  <p>マロリーとして<a href="http://127.0.0.1:8006/mypage">銀行のマイページ</a>や、<a href="{{ url_for('mail') }}">受信箱</a>を確かめてみましょう。</p>
+{% endif %}
+{% endblock %}

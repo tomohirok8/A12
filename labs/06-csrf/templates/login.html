@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>ログイン</h1>
+<form method="post">
+  <label for="username">ユーザー名</label>
+  <input type="text" id="username" name="username" autocomplete="off">
+  <label for="password">パスワード</label>
+  <input type="password" id="password" name="password">
+  <button type="submit">ログイン</button>
+</form>
+{% if error %}<p class="error" id="error">{{ error }}</p>{% endif %}
+<p><a href="{{ url_for('forgot') }}">パスワードを忘れた方</a></p>
+{% endblock %}

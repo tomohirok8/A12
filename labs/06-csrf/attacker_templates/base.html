@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>😈 攻撃者のサイト(演習ラボ)</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1rem; color: #eee; background: #1d1b22; }
+    a { color: #ff8a80; }
+    header { display: flex; gap: 1rem; align-items: baseline; border-bottom: 2px dashed #ff5252; padding-bottom: .5rem; flex-wrap: wrap; }
+    header strong { font-size: 1.2rem; color: #ff5252; }
+    .note { background: #2c2833; border: 1px solid #555; padding: .5rem .75rem; border-radius: 6px; font-size: .9rem; }
+    .error { color: #ff8a80; }
+    .ok { color: #b9f6ca; }
+    code, pre { font-family: monospace; background: #2c2833; padding: 0 .25rem; border-radius: 3px; word-break: break-all; }
+    pre { padding: .5rem; white-space: pre-wrap; }
+    label { display: block; margin: .5rem 0 .2rem; }
+    input[type=text], textarea { width: 100%; padding: .4rem; box-sizing: border-box; background: #121015; color: #eee; border: 1px solid #555; }
+    textarea { font-family: monospace; min-height: 22rem; }
+    button { margin-top: .75rem; padding: .4rem 1rem; }
+    table { border-collapse: collapse; width: 100%; margin-top: 1rem; }
+    td, th { border: 1px solid #555; padding: .4rem; text-align: left; vertical-align: top; }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>😈 攻撃者のサイト</strong>
+    <a href="{{ url_for('index') }}">罠のページを書く</a>
+    <a href="{{ url_for('send') }}">アリスにリンクを送る</a>
+    <a href="{{ url_for('mail') }}">受信箱(evil.example)</a>
+    <a href="http://127.0.0.1:8006/">銀行へ</a>
+  </header>
+  <p class="note">本物の攻撃なら <code>https://evil.example/</code> のような攻撃者自身のドメインです。
+    このラボでは <code>127.0.0.1:8016</code> で動いています(銀行 <code>127.0.0.1:8006</code> とは<strong>別のオリジン</strong>)。</p>
+  {% block content %}{% endblock %}
+</body>
+</html>
