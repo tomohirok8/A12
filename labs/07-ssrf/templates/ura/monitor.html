@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>裏課題2: URL 死活監視</h1>
+<p>指定した URL をこのサーバーが取得して、応答を確認します。<strong>内部のホスト(metadata.internal, wiki.internal など)への接続は禁止</strong>しています。</p>
+<form method="post">
+  <label for="url">URL</label>
+  <input type="text" id="url" name="url" value="{{ url }}" placeholder="https://example.com/" required>
+  <button type="submit">確認する</button>
+</form>
+{% if result %}
+<h2>結果</h2>
+{% if result.error %}
+  <p class="error">{{ result.error }}</p>
+{% else %}
+  <div class="card">
+    <div class="title">{{ result.title or "(タイトルなし)" }}</div>
+    {% if result.description %}<div>{{ result.description }}</div>{% endif %}
+    <div class="url">{{ result.url }}</div>
+    {% if result.raw %}<details open><summary>取得した内容</summary><pre>{{ result.raw }}</pre></details>{% endif %}
+  </div>
+{% endif %}
+{% endif %}
+<p><a href="/ura/">裏ステージのトップへ</a></p>
+{% endblock %}

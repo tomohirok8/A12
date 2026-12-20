@@ -8,12 +8,13 @@ Docker の内部ネットワークだけに置かれ、外(あなたのブラウ
 
 from flask import Flask, Response
 
-from flags import FLAG_METADATA
+from flags import FLAG_ADMIN_ROLE, FLAG_METADATA
 
 app = Flask(__name__)
 app.json.ensure_ascii = False  # 日本語をそのまま返す
 
 ROLE = "a12-preview-role"
+ADMIN_ROLE = "a12-admin-role"  # より強い権限のロール(裏課題2のターゲット)
 
 
 def text(body: str) -> Response:
@@ -57,7 +58,7 @@ def iam():
 
 @app.route("/latest/meta-data/iam/security-credentials/")
 def roles():
-    return text(f"{ROLE}\n")
+    return text(f"{ROLE}\n{ADMIN_ROLE}\n")
 
 
 @app.route(f"/latest/meta-data/iam/security-credentials/{ROLE}")
@@ -68,6 +69,19 @@ def credentials():
         "Type": "AWS-HMAC",
         "AccessKeyId": "ASIAA12LABEXAMPLE0001",
         "SecretAccessKey": FLAG_METADATA,
+        "Token": "演習用のダミーです。本物の認証情報ではありません。",
+        "Expiration": "2099-12-31T23:59:59Z",
+    }
+
+
+@app.route(f"/latest/meta-data/iam/security-credentials/{ADMIN_ROLE}")
+def admin_credentials():
+    # 本物なら、このロールに許された強い操作(クラウド全体の管理など)が外部からでもできてしまう
+    return {
+        "Code": "Success",
+        "Type": "AWS-HMAC",
+        "AccessKeyId": "ASIAA12LABADMIN0002",
+        "SecretAccessKey": FLAG_ADMIN_ROLE,
         "Token": "演習用のダミーです。本物の認証情報ではありません。",
         "Expiration": "2099-12-31T23:59:59Z",
     }

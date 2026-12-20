@@ -1,0 +1,74 @@
+## 舞台: リンク共有ボード v2
+
+本編と同じラボ(lab-ssrf)の中に、改良版のボードが隠れていました。
+
+```bash
+docker compose up -d --build lab-ssrf   # 本編と同じ。裏ステージを追加したのでビルドし直します
+```
+
+ブラウザで **http://127.0.0.1:8007/ura/** を開きます。社内サーバー(社内 Wiki・メタデータサービス)は本編と同じものが、同じ内部ネットワークにいます。
+
+本編では「ブロックリストに書き忘れた社内 Wiki」と「オープンリダイレクトで回り道してメタデータ」を突きました。開発者はこれを受けて URL チェックを「強化した」つもりです。しかし、**確かめ方そのものが間違っている**ので、やはり突破できます。SSRF 対策で最もよくある失敗が、この「文字列での判定」です。
+
+<Callout type="warn">
+攻撃してよいのは、手元で起動したこのラボ(127.0.0.1)だけです。
+</Callout>
+
+## 裏課題1: 許可リスト(承認済みドメイン)の回避
+
+**ゴール**: 「承認済みリンクのプレビュー」(<code>/ura/preview</code>)から、社内 Wiki の<strong>財務メモ(社外秘)</strong> <code>http://wiki.internal:8080/finance</code> を取得してフラグを得る。
+
+このフォームは「URL に承認済みドメイン(owasp.org, ipa.go.jp など)が**含まれていれば**許可」します。
+
+### 考え方
+
+許可リストの判定を「URL 文字列にそのドメインが含まれるか」で行うと、**実際に接続する先(ホスト名)**とはずれます。URL には「ユーザー情報」を書ける部分(<code>http://ユーザー名@ホスト/</code>)があり、ここに承認済みドメインの文字列を置けば、「含むか」の判定は通るのに、接続先は別のホストにできます。
+
+<details>
+<summary>ヒント1: URL のどこが「接続先」?</summary>
+
+<code>http://A@B/C</code> という URL で、ブラウザやサーバーが実際に接続するのは <code>B</code>(ホスト)です。<code>A</code> はユーザー情報で、接続先には影響しません。「owasp.org が含まれるか」のチェックは、A に owasp.org を書いても満たせます。
+
+</details>
+
+<details>
+<summary>ヒント2: 組み立てる</summary>
+
+承認済みドメインをユーザー情報の位置に置き、接続先は社内 Wiki の財務メモにします。形は <code>http://&lt;承認済みドメイン&gt;@wiki.internal:8080/finance</code> です。
+
+</details>
+
+## 裏課題2: 拒否リスト(内部ホスト)の回避
+
+**ゴール**: 「URL 死活監視」(<code>/ura/monitor</code>)から、メタデータサービスの<strong>管理者ロール</strong>の認証情報 <code>http://metadata.internal/latest/meta-data/iam/security-credentials/a12-admin-role</code> を取得してフラグを得る。
+
+このフォームは、内部ホスト(<code>metadata.internal</code> や <code>wiki.internal</code> など)への接続を「ホスト名の完全一致」で拒否します。
+
+### 考え方
+
+ホスト名を**文字列の完全一致**で拒否すると、「同じ宛先を指すのに文字列が違う書き方」を見落とします。DNS では、ホスト名の末尾にドットを付けた <code>metadata.internal.</code>(絶対表記)は <code>metadata.internal</code> と同じ宛先に解決されます。しかし完全一致の拒否リストには引っかかりません。ほかにも、IP アドレスの別表記(10進数・16進数)、大文字小文字、IPv6 表記など、同じ宛先を指す書き方はたくさんあります。
+
+<details>
+<summary>ヒント1: 「同じ宛先・違う文字列」</summary>
+
+メタデータサービスのメニューをたどるには、まず <code>metadata.internal</code> に接続する必要があります。拒否リストは <code>metadata.internal</code> ちょうどの文字列を弾きます。これと「DNS 上は同じ」になる別の書き方は何でしょう。
+
+</details>
+
+<details>
+<summary>ヒント2: 末尾のドット</summary>
+
+ホスト名の末尾にドットを足した <code>metadata.internal.</code> を使うと、DNS は同じサーバーに解決しますが、完全一致の拒否リストはすり抜けます。先に <code>http://metadata.internal./latest/meta-data/iam/security-credentials/</code> を取得すると、使えるロールの一覧が見えます。本編で使った <code>a12-preview-role</code> のほかに、強い権限のロールがあるはずです。
+
+</details>
+
+## 防御: 何を直せばよかったのか
+
+- **文字列ではなく「解決した IP アドレス」で判定する**: ホスト名を <code>getaddrinfo</code> で IP に解決し、その IP が<strong>グローバル(インターネット上の普通のアドレス)</strong>かどうかで許可・拒否を決めます(本編の防御 TODO1 と同じ)。内部・ループバック・リンクローカルの IP は拒否します。これなら別表記もユーザー情報も関係ありません。
+- **拒否リストより許可リスト、ただし“接続先”で**: 許可リストを使うなら、URL 文字列ではなく<strong>解決後のホスト/IP</strong>が許可対象かで判定します。ユーザー情報・ポート・パスは判定に使わないこと。
+- **TOCTOU とリダイレクトに注意**: 判定した後に別の IP へ解決される(DNS リバインディング)、リダイレクトで内部へ飛ぶ、といった抜け道もあります。リダイレクトは1手ごとに再判定し(本編 TODO2)、可能なら解決した IP に直接接続します。
+- **そもそも到達させない**: プレビュー機能用のサーバーから内部ネットワークやメタデータへ出られないよう、ネットワーク側でも遮断します(メタデータは IMDSv2 などトークン必須の方式にする)。
+
+<Callout type="point">
+裏ステージのコードは <code>labs/07-ssrf/ura.py</code> の <code>allow_preview</code> と <code>allow_monitor</code> です。クリアしたら、本編の防御 TODO(IP で判定する方式)と比べ、なぜ「文字列での判定」が破られるのかを確かめましょう。
+</Callout>
