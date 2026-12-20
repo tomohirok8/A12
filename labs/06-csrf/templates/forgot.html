@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>パスワードを忘れた方</h1>
+{% if sent %}
+<p class="ok" id="sent">登録されているメールアドレスに、パスワード再設定のご案内を送りました(該当する利用者がいる場合)。</p>
+{% endif %}
+<form method="post">
+  <label for="username">ユーザー名</label>
+  <input type="text" id="username" name="username" autocomplete="off">
+  <button type="submit">再設定のご案内を送る</button>
+</form>
+{% endblock %}

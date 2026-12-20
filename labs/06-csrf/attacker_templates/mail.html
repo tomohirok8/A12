@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>受信箱(@evil.example 宛て)</h1>
+<p><code>○○@evil.example</code> 宛てに送られたメールは、すべてここに届きます。</p>
+<form method="post" action="{{ url_for('mail_clear') }}"><button type="submit">すべて消去</button></form>
+{% for m in mails %}
+  <div class="mail">
+    <p><strong>{{ m.subject }}</strong><br>宛先: <code>{{ m.to }}</code> ・ 受信 {{ m.time }}</p>
+    <pre>{{ m.body }}</pre>
+  </div>
+{% else %}
+  <p id="empty">まだメールは届いていません。</p>
+{% endfor %}
+{% endblock %}

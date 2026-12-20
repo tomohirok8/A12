@@ -89,3 +89,30 @@ services:
       interval: 10s
       timeout: 3s
       retries: 3
+
+  lab-csrf:
+    build: ./labs/06-csrf
+    ports:
+      # 8006: 銀行(攻撃される側) / 8016: 攻撃者のサイト(罠のページを置く側)
+      # コンテナの中と外で同じポート番号にしているので、罠のページに書いた URL が被害者役のボットからも届きます
+      - "127.0.0.1:8006:8006"
+      - "127.0.0.1:8016:8016"
+    volumes:
+      # 防御編で app.py を手元で編集すると、コンテナ内に即反映されます
+      - ./labs/06-csrf/app.py:/lab/app.py:ro
+    read_only: true
+    tmpfs:
+      - /tmp
+    # 被害者役のブラウザ(Chromium)と、2つのサーバーの子プロセスを片付けるため
+    init: true
+    # Chromium が共有メモリを使うため、既定(64MB)より大きくします
+    shm_size: "256mb"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; [urllib.request.urlopen(f'http://127.0.0.1:{p}/healthz') for p in (8006, 8016)]"]
+      interval: 10s
+      timeout: 3s
+      retries: 3

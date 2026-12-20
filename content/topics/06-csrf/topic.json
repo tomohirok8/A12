@@ -1,0 +1,25 @@
+{
+  "slug": "csrf",
+  "number": 6,
+  "title": "CSRF(クロスサイトリクエストフォージェリ)",
+  "summary": "ログインしたままの利用者に罠のページを開かせ、本人の気づかないうちに送金や設定変更のリクエストを送らせる攻撃です。ブラウザが Cookie を自動で付けて送る仕組みが悪用されます。",
+  "owasp": "A01:2021 アクセス制御の不備",
+  "lab": {
+    "url": "http://127.0.0.1:8006",
+    "service": "lab-csrf",
+    "dir": "labs/06-csrf"
+  },
+  "flags": [
+    {
+      "id": "transfer",
+      "label": "課題1: 罠のページを開いたアリスに、マロリーの口座へ振込させる",
+      "sha256": "9cdf2b81369e1ab443ac9169cbd0f90273ccdcd7b45852bfea4f4dd768766794"
+    },
+    {
+      "id": "takeover",
+      "label": "課題2: メールアドレスを書き換えさせ、アリスのアカウントを乗っ取る",
+      "sha256": "e772f75decd0cf4f3c331024581081c846ebaf9d1cbba93e4a7d37090a7e2ef2"
+    }
+  ],
+  "quizPassScore": 0.8
+}

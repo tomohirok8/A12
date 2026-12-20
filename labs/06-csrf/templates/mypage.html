@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>マイページ</h1>
+{% if done == "transfer" %}<p class="ok">振込が完了しました。</p>{% endif %}
+<p>残高</p>
+<p class="balance" id="balance" data-balance="{{ user.balance }}">{{ "{:,}".format(user.balance) }} 円</p>
+<p>登録メールアドレス: <code id="email">{{ user.email }}</code></p>
+
+{% if flag_transfer %}
+<h2>💰 被害者からの入金を確認</h2>
+<p>アリスさんからの入金がありました。課題1のフラグです。学習アプリに入力してください。</p>
+<p class="flag" id="flag-transfer">{{ flag_transfer }}</p>
+{% endif %}
+{% if flag_takeover %}
+<h2>🔒 お客様専用メモ(アリス様のみ表示)</h2>
+<p>アリスさんのアカウントにログインできました。課題2のフラグです。</p>
+<p class="flag" id="flag-takeover">{{ flag_takeover }}</p>
+{% endif %}
+
+<h2>取引履歴</h2>
+<table id="history">
+  <tr><th>時刻</th><th>内容</th><th class="num">金額</th><th>メモ</th></tr>
+  {% for t in history %}
+  <tr class="tx" data-from="{{ t['from'] }}" data-to="{{ t['to'] }}">
+    <td>{{ t.time }}</td>
+    {% if t['from'] == user.account %}
+      <td>{{ names[t['to']] }}({{ t['to'] }})へ振込</td><td class="num">-{{ "{:,}".format(t.amount) }}</td>
+    {% else %}
+      <td>{{ names[t['from']] }}({{ t['from'] }})から入金</td><td class="num">+{{ "{:,}".format(t.amount) }}</td>
+    {% endif %}
+    <td>{{ t.memo }}</td>
+  </tr>
+  {% else %}
+  <tr><td colspan="4">取引はまだありません。</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

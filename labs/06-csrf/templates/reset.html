@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>パスワードの再設定</h1>
+<p>ユーザー <code>{{ username }}</code> の新しいパスワードを決めてください。</p>
+<form method="post">
+  <input type="hidden" name="token" value="{{ token }}">
+  <label for="password">新しいパスワード(8 文字以上)</label>
+  <input type="password" id="password" name="password">
+  <button type="submit">再設定する</button>
+</form>
+{% if error %}<p class="error" id="error">{{ error }}</p>{% endif %}
+{% endblock %}
