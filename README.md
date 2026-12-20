@@ -82,6 +82,7 @@ docker compose up -d --build lab-idor   # アクセス制御の不備 (IDOR) →
 docker compose up -d --build lab-csrf   # CSRF → 銀行 http://127.0.0.1:8006 / 攻撃者のサイト http://127.0.0.1:8016
 docker compose up -d --build lab-ssrf   # SSRF → http://127.0.0.1:8007(内部サーバーは外から開けません)
 docker compose up -d --build lab-cmdi   # OS コマンドインジェクション → http://127.0.0.1:8008(外部と通信できない内部ネットワークで動きます)
+docker compose up -d --build lab-deps   # 脆弱な依存ライブラリ → http://127.0.0.1:8009 / 模擬の脆弱性データベース http://127.0.0.1:8019
 
 # 終わったらラボを破棄
 docker compose down
@@ -109,6 +110,10 @@ docker compose down
 - [x] テーマ 3: クロスサイトスクリプティング (XSS)(解説・クイズ・ラボ・防御)
 - [x] テーマ 4: 認証・セッション管理の不備(解説・クイズ・ラボ・防御)
 - [x] テーマ 5: アクセス制御の不備 (IDOR)(解説・クイズ・ラボ・防御)
+- [x] テーマ 6: CSRF(解説・クイズ・ラボ・防御)
+- [x] テーマ 7: SSRF(解説・クイズ・ラボ・防御)
+- [x] テーマ 8: OS コマンドインジェクション(解説・クイズ・ラボ・防御)
+- [x] テーマ 9: 脆弱な依存ライブラリ(解説・クイズ・ラボ・防御)
 - [ ] その他のテーマ
 
 ## 参考

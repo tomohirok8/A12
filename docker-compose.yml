@@ -231,6 +231,30 @@ services:
       timeout: 3s
       retries: 3
 
+  lab-deps:
+    build: ./labs/09-deps
+    ports:
+      - "127.0.0.1:8009:8009"   # DocShare(わざと脆弱なアプリ)
+      - "127.0.0.1:8019:8019"   # 模擬の脆弱性データベース(攻撃の対象ではありません)
+    volumes:
+      # 防御編で app.py を手元で編集すると、コンテナ内に即反映されます
+      # (requirements.txt を書き換えたときは docker compose up -d --build lab-deps で作り直します)
+      - ./labs/09-deps/app.py:/lab/app.py:ro
+    read_only: true
+    tmpfs:
+      - /tmp
+    pids_limit: 64
+    mem_limit: 256m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8009/healthz')"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
 networks:
   # internal: true のネットワークは、外(ホストやインターネット)との出入りができません。
   # 「社外からは届かない社内ネットワーク」の代わりです。

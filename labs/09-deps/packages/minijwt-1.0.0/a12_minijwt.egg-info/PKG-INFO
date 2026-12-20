@@ -1,0 +1,6 @@
+Metadata-Version: 2.4
+Name: a12-minijwt
+Version: 1.0.0
+Summary: JSON Web Token (JWT) を作成・検証する小さなライブラリ(A12 演習ラボ用の架空のライブラリ)
+License-Expression: MIT
+Requires-Python: >=3.10

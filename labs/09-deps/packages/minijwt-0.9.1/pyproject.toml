@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "a12-minijwt"
+version = "0.9.1"
+description = "JSON Web Token (JWT) を作成・検証する小さなライブラリ(A12 演習ラボ用の架空のライブラリ)"
+requires-python = ">=3.10"
+license = "MIT"
+
+[tool.setuptools]
+packages = ["minijwt"]

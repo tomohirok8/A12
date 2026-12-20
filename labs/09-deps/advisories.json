@@ -1,0 +1,85 @@
+{
+  "_comment": "A12 演習ラボ用の模擬の脆弱性情報です。パッケージも脆弱性もすべて架空です(実在の CVE ではありません)。",
+  "advisories": [
+    {
+      "id": "A12-ADV-2026-0012",
+      "package": "a12-minijwt",
+      "title": "署名なし(alg: none)のトークンを検証せずに受け付ける",
+      "severity": "重大",
+      "cvss": 9.1,
+      "cwe": "CWE-347: 暗号署名の不適切な検証",
+      "published": "2026-11-02",
+      "affected": [{ "introduced": "0.8.0", "fixed": "1.0.0" }],
+      "summary": "decode() が、ヘッダーの alg が none(大文字・小文字は問わない)のトークンを、署名を確かめずに正しいトークンとして受け付けます。algorithms 引数を指定していても防げません。",
+      "details": [
+        "JWT は「ヘッダー.ペイロード.署名」の 3 つを「.」でつないだ文字列で、ヘッダーとペイロードは JSON を Base64URL で表したものです。",
+        "影響を受けるバージョンの decode() は、ヘッダーに {\"alg\":\"none\"} と書かれていると、署名の部分を確かめずにペイロードを返します。",
+        "攻撃者は、ペイロード(例: 利用者名や権限)を好きな内容に書き換え、ヘッダーを alg: none にして署名を空にしたトークンを作るだけで、なりすましができます。署名の鍵を知る必要はありません。"
+      ],
+      "remediation": "1.0.0 以降に更新してください。1.0.0 では decode() の algorithms 引数が必須になったため、アプリ側で decode(token, key, algorithms=[\"HS256\"]) のように使うアルゴリズムを指定する変更も必要です。",
+      "references": ["RFC 7519(JSON Web Token)6. Unsecured JWTs", "CHANGELOG(minijwt 1.0.0)"]
+    },
+    {
+      "id": "A12-ADV-2026-0007",
+      "package": "a12-safefiles",
+      "title": "safe_join() の確認をすり抜けて、となりのディレクトリのファイルを読める",
+      "severity": "高",
+      "cvss": 7.5,
+      "cwe": "CWE-22: パス名の不適切な制限(パストラバーサル)",
+      "published": "2026-10-15",
+      "affected": [{ "introduced": "1.2.0", "fixed": "1.2.1" }],
+      "summary": "safe_join(base, name) は、つなげたパスが base の中にあるかを「文字列の前方一致」で確かめています。そのため、base と名前の先頭が同じ兄弟ディレクトリ(例: base が /data/files のときの /data/files-old や /data/files2)の中のファイルを、base の中にあるものとして許してしまいます。",
+      "details": [
+        "1.2.0 では、../ を解決した最終的なパスが base の文字列で始まっていれば、安全とみなします。",
+        "例えば base が /data/files のとき、name に ../files-old/secret.txt を渡すと、最終的なパスは /data/files-old/secret.txt です。これは文字列としては「/data/files」で始まるので、確認を通ってしまいます。",
+        "影響を受けるのは、base と同じ場所に、base の名前で始まるディレクトリがある場合です(バックアップ・アーカイブ・古いバージョンなどでよくある名前の付け方です)。"
+      ],
+      "remediation": "1.2.1 以降に更新してください。関数の名前や引数は変わらないので、アプリのコードの変更は不要です。",
+      "references": ["CHANGELOG(safefiles 1.2.1)"]
+    },
+    {
+      "id": "A12-ADV-2025-0031",
+      "package": "a12-safefiles",
+      "title": "Windows の区切り文字(\\)を使ったディレクトリトラバーサル",
+      "severity": "高",
+      "cvss": 7.5,
+      "cwe": "CWE-22: パス名の不適切な制限(パストラバーサル)",
+      "published": "2025-06-20",
+      "affected": [{ "introduced": "1.0.0", "fixed": "1.1.0" }],
+      "summary": "safe_join() が ../ だけを確かめていて、..\\ を見落としていました。Windows のサーバーでは、..\\..\\ で基準ディレクトリの外のファイルを読めます。",
+      "details": [
+        "Windows では「\\」もディレクトリの区切りとして扱われるため、..\\ は ../ と同じ意味になります。"
+      ],
+      "remediation": "1.1.0 以降に更新してください。",
+      "references": ["CHANGELOG(safefiles 1.1.0)"]
+    },
+    {
+      "id": "A12-ADV-2026-0009",
+      "package": "a12-pdfthumb",
+      "title": "細工した PDF でサムネイル生成が止まらなくなる",
+      "severity": "中",
+      "cvss": 5.3,
+      "cwe": "CWE-400: リソースの過剰な消費",
+      "published": "2026-10-28",
+      "affected": [{ "introduced": "2.0.0", "fixed": "2.3.4" }],
+      "summary": "ページ数を極端に大きく偽った PDF を渡すと、サムネイル生成が終わらず CPU を使い続けます。",
+      "details": ["アップロードされた PDF のサムネイルを作る機能で、サービス停止(DoS)を起こされるおそれがあります。"],
+      "remediation": "2.3.4 以降に更新してください。",
+      "references": ["CHANGELOG(pdfthumb 2.3.4)"]
+    },
+    {
+      "id": "A12-ADV-2026-0014",
+      "package": "a12-mailer",
+      "title": "件名に改行を入れると、メールのヘッダーを追加できる",
+      "severity": "中",
+      "cvss": 6.1,
+      "cwe": "CWE-93: CRLF シーケンスの不適切な無害化",
+      "published": "2026-11-20",
+      "affected": [{ "introduced": "0.1.0", "fixed": "0.4.2" }],
+      "summary": "send() の件名に改行(CR LF)が含まれていると、Bcc などのヘッダーを追加されます。問い合わせフォームなどから迷惑メールの送信に悪用されるおそれがあります。",
+      "details": ["件名や宛先を利用者の入力から作っている場合に影響があります。"],
+      "remediation": "0.4.2 以降に更新してください。",
+      "references": ["CHANGELOG(mailer 0.4.2)"]
+    }
+  ]
+}

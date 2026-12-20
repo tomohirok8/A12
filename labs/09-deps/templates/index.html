@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>脆弱な依存ライブラリ 演習ラボ</h1>
+<p>社内の資料を共有するアプリです。アプリのコードは、使っているライブラリの説明どおりに書かれています。
+  ところが、そのライブラリが<strong>古いバージョンのまま</strong>だったら……?</p>
+<ul>
+  <li><strong>課題1:</strong> 使っているライブラリとバージョンを突き止め、<strong>既知の脆弱性</strong>を使って、公開されていない<strong>アーカイブの資料</strong>(フラグ)を読む</li>
+  <li><strong>課題2:</strong> ゲストとしてログインし、ログインの仕組み(JWT)のライブラリの脆弱性を使って、<strong>管理者のページ</strong>(フラグ)を開く</li>
+</ul>
+<p class="note">🔎 既知の脆弱性は、<a href="http://127.0.0.1:8019/" target="_blank" rel="noopener">A12 脆弱性データベース(模擬)http://127.0.0.1:8019</a> で調べられます。</p>
+
+<h2>資料一覧</h2>
+<div class="card">
+  <table>
+    <tr><th>ファイル名</th><th></th></tr>
+    {% for f in files %}
+    <tr><td><code>{{ f }}</code></td><td><a href="/download?name={{ f|urlencode }}">ダウンロード</a></td></tr>
+    {% endfor %}
+  </table>
+</div>
+<p class="note">📦 2025 年度以前の資料は、アーカイブに移しました(管理者のみ閲覧できます)。</p>
+{% endblock %}

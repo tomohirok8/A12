@@ -1,0 +1,6 @@
+Metadata-Version: 2.4
+Name: a12-safefiles
+Version: 1.2.0
+Summary: ファイル名を安全に扱うための小さなライブラリ(A12 演習ラボ用の架空のライブラリ)
+License-Expression: MIT
+Requires-Python: >=3.10

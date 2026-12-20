@@ -1,0 +1,6 @@
+pyproject.toml
+a12_minijwt.egg-info/PKG-INFO
+a12_minijwt.egg-info/SOURCES.txt
+a12_minijwt.egg-info/dependency_links.txt
+a12_minijwt.egg-info/top_level.txt
+minijwt/__init__.py
