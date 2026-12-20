@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}裏ステージ・ログは語る、でも嘘もつく(演習ラボ){% endblock %}
+{% block content %}
+<h1>🔥 裏ステージ: ログは語る、でも嘘もつく</h1>
+<p class="note">
+  新しいインシデントのログ <a href="/ura/log"><code>ura-incident.log</code></a> を調べます。
+  このログには2つの落とし穴があります。<strong>にせの行</strong>と、<strong>1つのIPだけ見ていては気づけない攻撃</strong>です。
+  見つけたフラグ <code>A12{...}</code> はアプリの提出欄に入れるとクリアです。
+</p>
+
+<div class="card">
+  <h2>裏課題1: にせのログ行を見抜く(ログインジェクション)</h2>
+  <p>攻撃者は、ログインのユーザー名欄に<strong>改行</strong>を仕込み、ログに「にせの成功行」を書き足して、
+     無実のアカウントを犯人に見せかけました。本当の攻撃元と、本当に乗っ取られたアカウントを報告してください。</p>
+  <p class="note">💡 ヒント: サーバーが書く本物の行は、必ず先頭に <code>日付 時刻 レベル</code> が付きます。
+     それが<strong>付いていない行</strong>は、攻撃者が書き足した「にせの行」です。</p>
+  <form method="post" action="/ura/forge">
+    <label>本当の攻撃元 IP <input type="text" name="ip" placeholder="例: 198.51.100.1"></label>
+    <label>本当に乗っ取られたアカウント <input type="text" name="account" placeholder="例: kimura"></label>
+    <label>にせの行を書き足した手口
+      <select name="technique">
+        <option value="">選んでください</option>
+        <option value="injection">ログインジェクション(ユーザー名の改行でにせの行を書き足す)</option>
+        <option value="bruteforce">総当たり攻撃</option>
+        <option value="xss">クロスサイトスクリプティング</option>
+        <option value="tamper">ログファイルを直接書き換えた</option>
+      </select>
+    </label>
+    <button type="submit">報告する</button>
+  </form>
+  {% if forge %}
+    {% if forge.ok %}
+      <p class="ok">正解です。にせの行に惑わされませんでした。</p>
+      <p class="flag">{{ forge.flag }}</p>
+    {% else %}
+      <p class="error">まだ違うところがあります: {{ forge.wrong | join("、") }}</p>
+    {% endif %}
+  {% endif %}
+</div>
+
+<div class="card">
+  <h2>裏課題2: しきい値をすり抜ける分散スプレー</h2>
+  <p>本編で作った監視ルールは「同じ IP から短時間に5回以上失敗」でアラートを出します。
+     ところが今回の攻撃は、<strong>たくさんの別々の IP から1回ずつ</strong>試すので、どの IP も5回に届かず、
+     アラートが1件も出ていません。共通の痕跡から、この攻撃を見つけてください。</p>
+  <p class="note">💡 ヒント: 失敗・成功の行を、IP ではなく <code>ua</code>(User-Agent)でまとめてみましょう。
+     普通の利用者と違う、同じ User-Agent が並んでいませんか。</p>
+  <form method="post" action="/ura/spray">
+    <label>攻撃リクエストに共通していた User-Agent <input type="text" name="ua" placeholder="例: SomeClient/1.0"></label>
+    <label>最終的にログイン成功したアカウント <input type="text" name="account" placeholder="例: yamada"></label>
+    <label>攻撃に使われた別々の IP の数 <input type="text" name="ip_count" placeholder="例: 10"></label>
+    <button type="submit">報告する</button>
+  </form>
+  {% if spray %}
+    {% if spray.ok %}
+      <p class="ok">正解です。per-IP のしきい値では見えない攻撃を見つけました。</p>
+      <p class="flag">{{ spray.flag }}</p>
+    {% else %}
+      <p class="error">まだ違うところがあります: {{ spray.wrong | join("、") }}</p>
+    {% endif %}
+  {% endif %}
+</div>
+{% endblock %}
