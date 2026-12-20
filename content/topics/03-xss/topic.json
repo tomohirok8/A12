@@ -23,5 +23,22 @@
   ],
   "quizPassScore": 0.8,
   "recommendedLevel": 4,
-  "skill": "XSS"
+  "skill": "XSS",
+  "ura": {
+    "title": "すり抜ける一撃",
+    "summary": "「危険な文字列を消すフィルター」と「CSP(Content-Security-Policy)」という、よくある2つの XSS 対策の穴を突きます。対策を入れたつもりのサイトがなぜ破られるのかを、攻撃側から体験します。",
+    "requiredLevel": 6,
+    "flags": [
+      {
+        "id": "filter",
+        "label": "裏課題1: 拒否リスト型フィルターの回避",
+        "sha256": "d0bccbc9e0321bf90eaa31526b0216ed807e69cc1ec85b4386500a3e053c9288"
+      },
+      {
+        "id": "csp",
+        "label": "裏課題2: CSP をすり抜けてスタッフ用メモを盗む",
+        "sha256": "11c3e0638c1bcfdb56a8f985373ac0b74f782347bb09d8a65fe3bd29a4a9a36b"
+      }
+    ]
+  }
 }

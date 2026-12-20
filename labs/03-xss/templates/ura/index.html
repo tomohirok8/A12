@@ -1,0 +1,14 @@
+{% extends "ura/base.html" %}
+{% block content %}
+<h1>裏ステージ: すり抜ける一撃</h1>
+<p>本編の「A12 社内ポータル」の事件を受けて、隣のチームが作ったお知らせサイトです。開発者はこう言っています。</p>
+<ul>
+  <li>「危ない文字列はフィルターで消しているから大丈夫」</li>
+  <li>「ゲストブックは HTML のまま表示するけど、CSP を入れたのでスクリプトは動かない」</li>
+</ul>
+<table>
+  <tr><td>裏課題1</td><td><a href="{{ url_for('ura.preview') }}">お知らせプレビュー</a> → <a href="{{ url_for('ura.report') }}">管理者に報告</a></td><td>フィルターをすり抜けて、管理者のブラウザで alert を実行させる</td></tr>
+  <tr><td>裏課題2</td><td><a href="{{ url_for('ura.guestbook') }}">ゲストブック</a> → <a href="{{ url_for('ura.report') }}">管理者に報告</a></td><td>CSP をすり抜けて、管理者だけが読める<a href="{{ url_for('ura.staff_memo') }}">スタッフ用メモ</a>の中身を<a href="{{ url_for('attacker') }}">攻撃者の受信箱</a>に届ける</td></tr>
+</table>
+<p class="muted">管理者のパスワードは本編と同じく、起動のたびにランダムに決まります。</p>
+{% endblock %}

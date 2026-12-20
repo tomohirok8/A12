@@ -1,0 +1,20 @@
+{% extends "ura/base.html" %}
+{% block content %}
+<h1>裏課題2: ゲストブック</h1>
+<p id="weather" class="muted">天気を読み込み中…</p>
+<p>誰でも書き込めます(ログイン不要)。HTML で装飾できます。このページには CSP(Content-Security-Policy)が付いているので、スクリプトは動きません……と開発者は言っています。</p>
+<p class="muted">付いている CSP は、ブラウザの開発者ツールの「ネットワーク」タブでレスポンスヘッダーを開くと確認できます。</p>
+<form method="post">
+  <label for="name">名前</label>
+  <input type="text" id="name" name="name" autocomplete="off">
+  <label for="body">本文</label>
+  <textarea id="body" name="body" rows="3"></textarea>
+  <button type="submit">書き込む</button>
+</form>
+<form method="post" action="{{ url_for('ura.guestbook_reset') }}"><button type="submit">書き込みを初期化</button></form>
+{% for e in entries %}
+  <div class="box"><div class="meta">{{ e.name }}({{ e.time }})</div>{{ e.html }}</div>
+{% endfor %}
+<script src="{{ url_for('ura.weather_widget') }}"></script>
+<script src="{{ url_for('ura.weather_api', callback='showWeather') }}"></script>
+{% endblock %}
