@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>認証・セッション管理の不備 演習ラボ</h1>
+<p>社員がログインして使う、小さな社内ポータルです。</p>
+<ul>
+  <li><strong>課題1:</strong> <code>alice</code> / <code>alice-password</code> でログインし、自分のセッション ID を観察して、管理者になりすます(<a href="{{ url_for('admin') }}">管理者ページ</a>のフラグを取る)</li>
+  <li><strong>課題2:</strong> <a href="{{ url_for('staff') }}">社員紹介</a>からユーザー名を推測し、パスワードを総当たりして他の社員のマイページのフラグを取る</li>
+</ul>
+<p>総当たりに使うパスワードの候補: <a href="{{ url_for('static', filename='wordlist.txt') }}">よく使われるパスワード一覧 (wordlist.txt)</a></p>
+{% endblock %}

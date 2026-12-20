@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>マイページ</h1>
+<p>ようこそ、<strong>{{ user.username }}</strong> さん(ログイン時刻 {{ user.since }})</p>
+<p>あなたのセッション ID(Cookie <code>sid</code> の値): <span class="mono" id="sid">{{ sid }}</span></p>
+<h2>自分用メモ</h2>
+{% if 'A12{' in memo %}<p class="flag">{{ memo }}</p>{% else %}<p>{{ memo }}</p>{% endif %}
+{% endblock %}
