@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}偵察レポートの提出(演習用){% endblock %}
+{% block content %}
+<h1>偵察レポートの提出(演習用)</h1>
+<p class="note">この画面は演習用に用意したもので、診断の対象ではありません。</p>
+<p>公開されている情報から突き止めた、このサイトの構成を報告してください。</p>
+<div class="card">
+<form method="post">
+  <label>サイトを動かしている CMS の名前とバージョン <input type="text" name="cms" placeholder="例: WordPress 6.4.2"></label>
+  <label>裏にあるデータベースの製品
+    <select name="db">
+      <option value="">選んでください</option>
+      <option value="mysql">MySQL</option>
+      <option value="oracle">Oracle Database</option>
+      <option value="postgresql">PostgreSQL</option>
+      <option value="sqlserver">Microsoft SQL Server</option>
+      <option value="sqlite">SQLite</option>
+    </select>
+  </label>
+  <label>データベースサーバーのホスト名 <input type="text" name="dbhost" placeholder="例: db.example.internal"></label>
+  <button type="submit">報告する</button>
+</form>
+</div>
+{% if result %}
+  {% if result.ok %}
+    <p class="ok">報告を受け付けました。3 つとも正しい調査結果です。</p>
+    <p class="flag">{{ result.flag }}</p>
+  {% else %}
+    <p class="error">まだ違うところがあります: {{ result.wrong | join("、") }}</p>
+  {% endif %}
+{% endif %}
+{% endblock %}

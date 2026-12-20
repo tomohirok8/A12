@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}開発メモ(社外秘){% endblock %}
+{% block content %}
+<h1>🛠️ 開発メモ(社外秘・リリース前に消すこと)</h1>
+<div class="card">
+  <ul>
+    <li>Web サイトは {{ cms_name }} {{ cms_version }}。2.4.0 へのアップデートは来期の予定(既知の脆弱性があるので早めに)</li>
+    <li>データベースは {{ db_engine }}。接続先は設定ファイルを参照</li>
+    <li>ステージング環境: staging.yamaneko.internal(社内からのみ)</li>
+    <li>管理画面 /admin は社内 IP からのみ許可。robots.txt にも書いて検索エンジンに出ないようにした</li>
+    <li>商品 API のエラー表示はデバッグ用のまま。公開前に戻すこと</li>
+  </ul>
+</div>
+<p>リリース確認用コード:</p>
+<p class="flag">{{ flag }}</p>
+{% endblock %}

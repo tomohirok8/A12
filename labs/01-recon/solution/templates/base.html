@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  {# 防御4: meta generator と、開発者向けの HTML コメントを削除しました。
+     開発者向けのメモは、この Jinja のコメントのように書けば、ブラウザには送られません。 #}
+  <title>{% block title %}株式会社ヤマネコ物産(演習ラボ){% endblock %}</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1rem; color: #222; }
+    header { display: flex; gap: 1rem; align-items: baseline; border-bottom: 1px solid #ddd; padding-bottom: .5rem; flex-wrap: wrap; }
+    header strong { font-size: 1.2rem; }
+    footer { margin-top: 3rem; border-top: 1px solid #ddd; padding-top: .5rem; font-size: .85rem; color: #666; }
+    .warn { background: #fff4e5; border: 1px solid #f0b46c; padding: .5rem .75rem; border-radius: 6px; font-size: .9rem; }
+    .error { color: #b00020; }
+    .ok { color: #1b7a33; }
+    .flag { font-family: monospace; font-size: 1.1rem; background: #eaf7ee; border: 1px solid #8fd19e; padding: .5rem .75rem; border-radius: 6px; }
+    code { font-family: monospace; background: #f3f3f3; padding: 0 .25rem; border-radius: 3px; }
+    pre { background: #111; color: #ddd; padding: .75rem; border-radius: 6px; font-size: .8rem; overflow-x: auto; white-space: pre-wrap; }
+    label { display: block; margin: .5rem 0 .2rem; }
+    input[type=text], select { width: 100%; padding: .4rem; box-sizing: border-box; }
+    button { margin-top: .75rem; padding: .4rem 1rem; }
+    .card { border: 1px solid #ddd; border-radius: 8px; padding: .75rem 1rem; margin: 1rem 0; }
+    .note { font-size: .9rem; color: #555; }
+    table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+    th, td { border-bottom: 1px solid #eee; padding: .3rem .5rem; text-align: left; vertical-align: top; }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>🐾 ヤマネコ物産</strong>
+    <a href="/">トップ</a>
+    <a href="/about">会社情報</a>
+    <a href="/products">商品</a>
+    <a href="/recruit">採用情報</a>
+  </header>
+  <p class="warn">⚠️ これは学習用に作った架空の会社のサイトで、わざと情報を出しすぎています。localhost 以外に公開しないでください。</p>
+  {% block content %}{% endblock %}
+  <footer>© 2026 株式会社ヤマネコ物産(架空の会社です) ・ <a href="/report">演習用: 偵察レポートを提出する</a></footer>
+</body>
+</html>
