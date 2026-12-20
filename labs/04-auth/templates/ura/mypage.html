@@ -1,0 +1,11 @@
+{% extends "ura/base.html" %}
+{% block content %}
+<h1>マイページ</h1>
+<p>ようこそ、{{ ura_user.username }} さん(権限: {{ ura_user.role }})</p>
+{% if flag %}
+<p>「ログインしたまま」で入った管理者だけに表示される情報です。</p>
+<p class="flag">{{ flag }}</p>
+{% else %}
+<p class="muted">「ログインしたまま」Cookie を使って admin として開くと、ここに裏課題2のフラグが出るようです。</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "ura/base.html" %}
+{% block content %}
+<h1>管理者ページ</h1>
+{% if flag %}
+<p>admin としてログインしている人だけが読める情報です。</p>
+<p class="flag">{{ flag }}</p>
+{% else %}
+<p class="error">管理者としてログインしていないため表示できません。</p>
+{% endif %}
+{% endblock %}
