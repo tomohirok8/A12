@@ -1,0 +1,15 @@
+{% extends "ura/base.html" %}
+{% block content %}
+<h1>裏ステージ: 闇に潜むデータベース</h1>
+<p>本編の「A12 ショップ」の裏で動いている会員サイトです。こちらの開発者は本編の事件を受けて少しだけ対策をしました。</p>
+<ul>
+  <li>SQL 文やデータベースのエラーは画面に出さない</li>
+  <li>ログインと会員登録はパラメータ化クエリにした</li>
+</ul>
+<p>……それでも、穴は残っています。</p>
+<table>
+  <tr><td>裏課題1</td><td><a href="{{ url_for('ura.check') }}">ユーザー名チェック</a></td><td>「はい/いいえ」しか返さない画面から、スタッフ用メモに書かれたフラグを抜き出す</td></tr>
+  <tr><td>裏課題2</td><td><a href="{{ url_for('ura.register') }}">会員登録</a> → <a href="{{ url_for('ura.change_password') }}">パスワード変更</a></td><td>admin のパスワードを知らないまま admin でログインし、マイページのフラグを取る</td></tr>
+</table>
+<p class="muted">本編の「A12 ショップ」とはデータベースもログイン状態も別です。</p>
+{% endblock %}

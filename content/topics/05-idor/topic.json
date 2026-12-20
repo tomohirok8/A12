@@ -21,5 +21,7 @@
       "sha256": "a80b4b8005feb7f29affdc578929629bdbc12a9cbec89b725dd553ea6b78fb60"
     }
   ],
-  "quizPassScore": 0.8
+  "quizPassScore": 0.8,
+  "recommendedLevel": 6,
+  "skill": "アクセス制御の突破"
 }

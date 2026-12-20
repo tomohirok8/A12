@@ -21,5 +21,7 @@
       "sha256": "20226758bdbfcedf5b73226cfa933c48d66dcdaf7558c3e07c4dc74455ff36f3"
     }
   ],
-  "quizPassScore": 0.8
+  "quizPassScore": 0.8,
+  "recommendedLevel": 9,
+  "skill": "コマンドインジェクション"
 }

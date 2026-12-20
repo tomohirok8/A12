@@ -21,5 +21,7 @@
       "sha256": "175f8007a2d413078b9985ebefcbac4c5d0ff73b9821ec59a5e880278142aef2"
     }
   ],
-  "quizPassScore": 0.8
+  "quizPassScore": 0.8,
+  "recommendedLevel": 1,
+  "skill": "偵察"
 }

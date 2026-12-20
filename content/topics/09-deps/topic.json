@@ -21,5 +21,7 @@
       "sha256": "674535da5abcb34f39bc6e123e7847084b11573473b529fd381b03de048f374c"
     }
   ],
-  "quizPassScore": 0.8
+  "quizPassScore": 0.8,
+  "recommendedLevel": 10,
+  "skill": "依存ライブラリの診断"
 }

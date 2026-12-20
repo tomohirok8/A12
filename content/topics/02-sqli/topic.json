@@ -21,5 +21,24 @@
       "sha256": "d3f727d949266d2ce889ecf0ea9c1aa57d9862747f1a1d03c07b2c780bcdeb98"
     }
   ],
-  "quizPassScore": 0.8
+  "quizPassScore": 0.8,
+  "recommendedLevel": 2,
+  "skill": "SQLインジェクション",
+  "ura": {
+    "title": "闇に潜むデータベース",
+    "summary": "結果もエラーも見えない「はい/いいえ」だけの画面から情報を1文字ずつ抜き出すブラインド SQL インジェクションと、一度安全に保存された値が後で牙をむく二次 SQL インジェクションに挑みます。",
+    "requiredLevel": 5,
+    "flags": [
+      {
+        "id": "blind",
+        "label": "裏課題1: ブラインド SQL インジェクション",
+        "sha256": "e02ccfca4ee107e7105abf4653b934b8a3a3e4737f69e144468c509ded22df34"
+      },
+      {
+        "id": "second",
+        "label": "裏課題2: 二次 SQL インジェクション",
+        "sha256": "1dfb7cc2dcc35fe534bb6756e6ca9997a84650c6e09259558e179123401404ef"
+      }
+    ]
+  }
 }

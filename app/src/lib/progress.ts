@@ -7,6 +7,8 @@ export type TopicProgress = {
   rows: Map<string, ProgressRow>;
   done: Record<StepId, boolean>;
   doneCount: number;
+  /** 裏ステージのフラグをすべて取ったか(裏ステージがないテーマは false) */
+  uraDone: boolean;
 };
 
 export function topicProgress(topic: Topic): TopicProgress {
@@ -18,5 +20,6 @@ export function topicProgress(topic: Topic): TopicProgress {
     lab: topic.flags.every((f) => rows.has(`flag:${f.id}`)),
     defense: rows.has("defense"),
   };
-  return { rows, done, doneCount: Object.values(done).filter(Boolean).length };
+  const uraDone = !!topic.ura && topic.ura.flags.every((f) => rows.has(`ura:flag:${f.id}`));
+  return { rows, done, doneCount: Object.values(done).filter(Boolean).length, uraDone };
 }

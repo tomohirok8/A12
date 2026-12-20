@@ -21,5 +21,7 @@
       "sha256": "35dc720d07581b95a44a45d2702ca34dec05ac9153e0b64c3f9916f87487fab5"
     }
   ],
-  "quizPassScore": 0.8
+  "quizPassScore": 0.8,
+  "recommendedLevel": 4,
+  "skill": "XSS"
 }

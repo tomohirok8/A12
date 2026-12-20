@@ -1,8 +1,10 @@
 "use client";
 
 import { useTransition } from "react";
+import type { Reward } from "@/lib/rpg";
+import { emitReward } from "./reward";
 
-/** サーバーアクションを呼ぶだけのボタン */
+/** サーバーアクションを呼ぶだけのボタン。経験値を得たら通知する */
 export function ActionButton({
   action,
   children,
@@ -11,7 +13,7 @@ export function ActionButton({
   confirmMessage,
   className = "button",
 }: {
-  action: () => Promise<void>;
+  action: () => Promise<Reward | void>;
   children: React.ReactNode;
   done?: boolean;
   doneLabel?: string;
@@ -26,7 +28,7 @@ export function ActionButton({
       disabled={pending}
       onClick={() => {
         if (confirmMessage && !window.confirm(confirmMessage)) return;
-        startTransition(() => action());
+        startTransition(async () => emitReward(await action()));
       }}
     >
       {pending ? "保存中…" : children}

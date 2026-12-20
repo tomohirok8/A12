@@ -14,11 +14,12 @@ export const curriculum: CurriculumItem[] = [
   { number: 10, title: "ログと監視", slug: "logging" },
 ];
 
+/** label は学習内容、rpg は RPG 風の呼び名 */
 export const steps = [
-  { id: "explain", label: "解説" },
-  { id: "quiz", label: "クイズ" },
-  { id: "lab", label: "演習ラボ" },
-  { id: "defense", label: "防御" },
+  { id: "explain", label: "解説", rpg: "修行" },
+  { id: "quiz", label: "クイズ", rpg: "試練" },
+  { id: "lab", label: "演習ラボ", rpg: "実戦" },
+  { id: "defense", label: "防御", rpg: "守護" },
 ] as const;
 
 export type StepId = (typeof steps)[number]["id"];
