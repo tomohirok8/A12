@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}裏ステージ・シェルを消しても残る穴(演習ラボ){% endblock %}
+{% block content %}
+<h1>🔥 裏ステージ: シェルを消しても残る穴</h1>
+<p class="note">
+  本編の反省から、開発チームは診断ツールを作り直しました。
+  コマンドは<strong>リスト渡し(シェルなし)</strong>になり、<code>;</code> や <code>$( )</code> などの
+  記号も弾くようにしました。——それでもまだ穴は残っています。
+</p>
+
+<nav class="card" style="display:flex; gap:1rem;">
+  <a href="/ura/">案内</a>
+  <a href="/ura/fetch">課題1: URL ヘルスチェック</a>
+  <a href="/ura/backup">課題2: バックアップ</a>
+</nav>
+
+{% if tab == "index" %}
+<div class="card">
+  <p><strong>課題1:</strong> 新しい「URL ヘルスチェック」から、サーバー上の秘密ファイルを読み出す。
+     記号を混ぜる本編のやり方は通じません。コマンド自身にできることを考えてください。</p>
+  <p><strong>課題2:</strong> 「バックアップ」機能から、別の秘密ファイル(フラグ)を読み出す。
+     シェルの記号は使えません。渡した文字列が<strong>コマンドの引数</strong>としてどう並ぶかを考えてください。</p>
+  <p class="note">どちらも、見つけたフラグ <code>A12{...}</code> をアプリの提出欄に入れるとクリアです。</p>
+</div>
+{% endif %}
+
+{% if tab == "fetch" %}
+<h2>課題1: URL ヘルスチェック(本文つき)</h2>
+<p>URL を入れると、サーバーが <code>curl</code> で取得して本文を表示します。
+   <code>curl</code> はリスト渡しなので、<code>;</code> などの記号は効きません(試してみてください)。</p>
+<form method="post">
+  <label for="url">チェックする URL</label>
+  <input type="text" id="url" name="url" placeholder="http://127.0.0.1:8008/healthz"
+         value="{{ result.url if result and result.url else '' }}" required>
+  <button type="submit">取得する</button>
+</form>
+{% if result %}
+<div class="card">
+  {% if result.error %}
+    <p class="error">{{ result.error }}</p>
+  {% else %}
+    <p class="note">終了コード: {{ result.code }}</p>
+    <pre>{{ result.out }}</pre>
+  {% endif %}
+</div>
+{% endif %}
+{% endif %}
+
+{% if tab == "backup" %}
+<h2>課題2: 設定ファイルのバックアップ</h2>
+<p>バックアップしたいパスを(スペース区切りで)入れると、サーバーが <code>tar</code> でまとめます。
+   <code>tar</code> はリスト渡しなので、シェルの記号は効きません。</p>
+<form method="post">
+  <label for="paths">バックアップするパス</label>
+  <input type="text" id="paths" name="paths" placeholder="etc/hosts etc/resolv.conf"
+         value="{{ result.paths if result and result.paths else '' }}" required>
+  <button type="submit">バックアップ</button>
+</form>
+{% if result %}
+<div class="card">
+  {% if result.error %}
+    <p class="error">{{ result.error }}</p>
+  {% else %}
+    <p class="note">終了コード: {{ result.code }}(tar の出力)</p>
+    <pre>{{ result.out }}</pre>
+  {% endif %}
+</div>
+{% endif %}
+{% endif %}
+{% endblock %}

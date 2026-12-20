@@ -23,5 +23,22 @@
   ],
   "quizPassScore": 0.8,
   "recommendedLevel": 9,
-  "skill": "コマンドインジェクション"
+  "skill": "コマンドインジェクション",
+  "ura": {
+    "title": "シェルを消しても残る穴",
+    "summary": "本編の反省で「シェルをやめてリスト渡しにした」診断ツールを突きます。呼び出すコマンド自身が持つ力(curl の file:// でのファイル読み出し)と、引数の区切り(--)を置き忘れたことによる引数インジェクション(tar の --checkpoint-action で任意コマンド実行)の2つを学びます。",
+    "requiredLevel": 11,
+    "flags": [
+      {
+        "id": "curlfile",
+        "label": "裏課題1: リスト渡しでも curl 自身の file:// でファイルを読み出す",
+        "sha256": "852d5b8a42a3aa660f93b3438ad2229292babe9d2e05d5b2524eecb86acc8d35"
+      },
+      {
+        "id": "arginj",
+        "label": "裏課題2: -- の置き忘れを突く引数インジェクションでコマンドを実行",
+        "sha256": "87ce8a4ac63f81b13be9698c9a5ee76bfb80d4c651742df9b0d11118c2158972"
+      }
+    ]
+  }
 }
