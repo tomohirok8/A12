@@ -69,3 +69,23 @@ services:
       interval: 10s
       timeout: 3s
       retries: 3
+
+  lab-idor:
+    build: ./labs/05-idor
+    ports:
+      - "127.0.0.1:8005:5000"
+    volumes:
+      # 防御編で app.py を手元で編集すると、コンテナ内に即反映されます
+      - ./labs/05-idor/app.py:/lab/app.py:ro
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/healthz')"]
+      interval: 10s
+      timeout: 3s
+      retries: 3

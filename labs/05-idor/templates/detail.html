@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>経費申請 #{{ exp.id }}</h1>
+{% if audit_flag %}
+<div class="audit">
+  <p><strong>🚨 監査アラート:</strong> 申請者本人による承認(自己承認)を検出しました。</p>
+  <p class="flag">{{ audit_flag }}</p>
+</div>
+{% endif %}
+<table>
+  <tr><th>申請者</th><td>{{ owner.name }}(社員番号 {{ owner.id }})</td></tr>
+  <tr><th>件名</th><td>{{ exp.title }}</td></tr>
+  <tr><th>金額</th><td>{{ "{:,}".format(exp.amount) }} 円</td></tr>
+  <tr><th>申請日</th><td>{{ exp.date }}</td></tr>
+  <tr><th>状態</th><td id="status">{{ exp.status }}{% if approver %}(承認者: {{ approver.name }}){% endif %}</td></tr>
+  <tr><th>メモ</th><td>{% if 'A12{' in exp.memo %}<span class="flag">{{ exp.memo }}</span>{% else %}{{ exp.memo }}{% endif %}</td></tr>
+</table>
+{% if show_approve %}
+<button type="button" class="approve-button" data-expense-id="{{ exp.id }}">この申請を承認する</button>
+{% endif %}
+<p><a href="{{ url_for('expenses') }}">← 自分の申請へ戻る</a></p>
+{% endblock %}
