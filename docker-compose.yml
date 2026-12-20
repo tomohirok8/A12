@@ -6,6 +6,59 @@
 # 起動:   docker compose up -d --build lab-sqli   (テーマごとにサービス名を指定)
 # 停止:   docker compose down
 services:
+  lab-recon:
+    build: ./labs/01-recon
+    # 偵察の練習で外部のサイトや他人の機械に通信してしまわないよう、外部と通信できない内部ネットワーク(recon-internal)だけに置きます。
+    # ports はここに書かず、あなたのブラウザからは中継役(recon-gateway)を通して http://127.0.0.1:8001 で開きます。
+    networks:
+      - recon-internal
+    depends_on:
+      - recon-gateway
+    volumes:
+      # 防御編で app.py と templates/ を手元で編集すると、コンテナ内に即反映されます
+      - ./labs/01-recon/app.py:/lab/app.py:ro
+      - ./labs/01-recon/templates:/lab/templates:ro
+    read_only: true
+    tmpfs:
+      - /tmp
+    pids_limit: 64
+    mem_limit: 256m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/healthz')"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
+  # ↓ 偵察と情報収集 ラボの中継役。サイトの応答(HTTP ヘッダーも)を書き換えずに受け渡すだけです。
+  recon-gateway:
+    build: ./labs/01-recon/gateway
+    environment:
+      UPSTREAM_HOST: lab-recon
+      UPSTREAM_PORT: "8001"
+      LISTEN_PORT: "8001"
+    ports:
+      - "127.0.0.1:8001:8001"
+    networks:
+      # default: あなたのブラウザから開くため / recon-internal: lab-recon とつながる
+      - default
+      - recon-internal
+    read_only: true
+    pids_limit: 64
+    mem_limit: 128m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/gateway-healthz')"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
   lab-sqli:
     build: ./labs/02-sqli
     ports:
@@ -280,6 +333,10 @@ services:
 networks:
   # internal: true のネットワークは、外(ホストやインターネット)との出入りができません。
   # 「社外からは届かない社内ネットワーク」の代わりです。
+  # 偵察と情報収集 ラボ用。lab-recon はここにしかつながっていないので、外部とは通信できません。
+  recon-internal:
+    internal: true
+  # SSRF ラボ用(社内 Wiki・メタデータの内部サーバーがいる社内ネットワーク)
   ssrf-internal:
     internal: true
   # OS コマンドインジェクション ラボ用。lab-cmdi はここにしかつながっていないので、

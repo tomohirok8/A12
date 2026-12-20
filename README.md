@@ -75,6 +75,7 @@ npm install
 npm run dev
 
 # 2. 演習ラボを起動(リポジトリのルートで、テーマごとにサービス名を指定)
+docker compose up -d --build lab-recon  # 偵察と情報収集 → http://127.0.0.1:8001(外部と通信できない内部ネットワークで動きます)
 docker compose up -d --build lab-sqli   # SQL インジェクション → http://127.0.0.1:8002
 docker compose up -d --build lab-xss    # XSS → http://127.0.0.1:8003
 docker compose up -d --build lab-auth   # 認証・セッション管理の不備 → http://127.0.0.1:8004
@@ -107,6 +108,7 @@ docker compose down
 
 ## 開発状況
 
+- [x] テーマ 1: 偵察と情報収集(解説・クイズ・ラボ・防御)
 - [x] テーマ 2: SQL インジェクション(解説・クイズ・ラボ・防御)
 - [x] テーマ 3: クロスサイトスクリプティング (XSS)(解説・クイズ・ラボ・防御)
 - [x] テーマ 4: 認証・セッション管理の不備(解説・クイズ・ラボ・防御)

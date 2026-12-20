@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}商品 | 株式会社ヤマネコ物産(演習ラボ){% endblock %}
+{% block content %}
+<h1>商品一覧</h1>
+<table>
+  <tr><th>商品</th><th>価格</th><th>詳細</th></tr>
+  {% for p in products %}
+  <tr><td>{{ p.name }}</td><td>{{ p.price }} 円</td><td><a href="/api/products?id={{ p.id }}">データ (JSON)</a></td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

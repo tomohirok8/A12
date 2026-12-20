@@ -2,7 +2,7 @@
 export type CurriculumItem = { number: number; title: string; slug?: string };
 
 export const curriculum: CurriculumItem[] = [
-  { number: 1, title: "偵察と情報収集" },
+  { number: 1, title: "偵察と情報収集", slug: "recon" },
   { number: 2, title: "SQL インジェクション", slug: "sqli" },
   { number: 3, title: "クロスサイトスクリプティング (XSS)", slug: "xss" },
   { number: 4, title: "認証・セッション管理の不備", slug: "auth" },
