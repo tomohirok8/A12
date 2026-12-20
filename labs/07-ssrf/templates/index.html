@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>SSRF 演習ラボ</h1>
+<p>社内で役に立つページを共有するボードです。URL を投稿すると、<strong>このサーバーが</strong>そのページを取りに行き、タイトルと説明のプレビューを作ります。</p>
+<ul>
+  <li><strong>課題1:</strong> 外からは開けない<strong>社内 Wiki の管理者ページ</strong>を、このボードに取ってこさせてフラグを取る</li>
+  <li><strong>課題2:</strong> ブロックされている<strong>クラウドのメタデータサービス</strong>から、サーバーの認証情報(フラグ)を盗み出す</li>
+</ul>
+
+<form method="post">
+  <label for="url">共有する URL</label>
+  <input type="text" id="url" name="url" placeholder="https://example.com/" required>
+  <label for="author">名前(任意)</label>
+  <input type="text" id="author" name="author" placeholder="名無し">
+  <button type="submit">プレビューを作って投稿</button>
+</form>
+<p style="font-size: .9rem; color: #555;">
+  💡 社内 Wiki(<code>http://wiki.internal:8080/</code>)のページもプレビューできます。
+  メタデータサービスへの接続は、セキュリティのためブロックしています。
+</p>
+
+<h2>投稿</h2>
+{% for p in posts %}
+<div class="card" id="post-{{ p.id }}">
+  <div class="meta">#{{ p.id }} ・ {{ p.author }} ・ {{ p.at }}</div>
+  {% if p.error %}
+    <p class="error">{{ p.error }}</p>
+    <div class="url">{{ p.url }}</div>
+  {% else %}
+    <div class="title"><a href="/go?url={{ p.url | urlencode }}">{{ p.title or "(タイトルなし)" }}</a></div>
+    {% if p.description %}<div>{{ p.description }}</div>{% endif %}
+    <div class="url">{{ p.url }}</div>
+    {% if p.raw %}
+    <details {% if not p.title %}open{% endif %}>
+      <summary>取得した内容(デバッグ表示)</summary>
+      <pre>{{ p.raw }}</pre>
+    </details>
+    {% endif %}
+  {% endif %}
+</div>
+{% endfor %}
+{% endblock %}
