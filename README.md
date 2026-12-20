@@ -55,6 +55,7 @@ A12/
 ├── labs/           # 演習ラボ (テーマごとの脆弱なアプリ)
 │   ├── 01-recon/
 │   ├── 02-sqli/
+│   ├── 03-xss/
 │   └── ...
 ├── docker-compose.yml
 └── README.md
@@ -73,8 +74,9 @@ cd app
 npm install
 npm run dev
 
-# 2. 演習ラボを起動(リポジトリのルートで) → http://127.0.0.1:8002
-docker compose up -d --build lab-sqli
+# 2. 演習ラボを起動(リポジトリのルートで、テーマごとにサービス名を指定)
+docker compose up -d --build lab-sqli   # SQL インジェクション → http://127.0.0.1:8002
+docker compose up -d --build lab-xss    # XSS → http://127.0.0.1:8003
 
 # 終わったらラボを破棄
 docker compose down
@@ -99,6 +101,7 @@ docker compose down
 ## 開発状況
 
 - [x] テーマ 2: SQL インジェクション(解説・クイズ・ラボ・防御)
+- [x] テーマ 3: クロスサイトスクリプティング (XSS)(解説・クイズ・ラボ・防御)
 - [ ] その他のテーマ
 
 ## 参考

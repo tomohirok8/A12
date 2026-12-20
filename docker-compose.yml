@@ -3,7 +3,7 @@
 # ⚠️ ポートは必ず 127.0.0.1 に限定しています。"8002:5000" のように
 #    IP を省略すると、同じネットワークの他の端末から攻撃できてしまうので変えないでください。
 #
-# 起動:   docker compose up -d lab-sqli
+# 起動:   docker compose up -d --build lab-sqli   (テーマごとにサービス名を指定)
 # 停止:   docker compose down
 services:
   lab-sqli:
@@ -16,6 +16,30 @@ services:
     read_only: true
     tmpfs:
       - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/healthz')"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
+  lab-xss:
+    build: ./labs/03-xss
+    ports:
+      - "127.0.0.1:8003:5000"
+    volumes:
+      # 防御編で app.py を手元で編集すると、コンテナ内に即反映されます
+      - ./labs/03-xss/app.py:/lab/app.py:ro
+    read_only: true
+    tmpfs:
+      - /tmp
+    # 管理者役のブラウザ(Chromium)の子プロセスを片付けるため
+    init: true
+    # Chromium が共有メモリを使うため、既定(64MB)より大きくします
+    shm_size: "256mb"
     cap_drop:
       - ALL
     security_opt:

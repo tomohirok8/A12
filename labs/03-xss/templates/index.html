@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>演習ラボ: クロスサイトスクリプティング (XSS)</h1>
+<ol>
+  <li><a href="{{ url_for('search') }}">課題1: 記事検索(反射型 XSS)</a> — スクリプトを仕込んだ URL を作り、「管理者に報告」から管理者に開かせて alert を出させてください。</li>
+  <li><a href="{{ url_for('board') }}">課題2: 掲示板(格納型 XSS)</a> — 掲示板を見た管理者のセッション Cookie を「攻撃者の受信箱」に送らせ、管理者になりすまして<a href="{{ url_for('admin') }}">管理者ページ</a>のフラグを取ってください。</li>
+</ol>
+<p>一般ユーザーのアカウント: <code>alice</code> / <code>alice-password</code>(管理者のパスワードは起動のたびにランダムに決まります)</p>
+<p>発展: <a href="{{ url_for('welcome') }}#ゲスト">DOM ベース XSS のページ</a>(フラグなし)</p>
+{% endblock %}

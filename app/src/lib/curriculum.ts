@@ -4,7 +4,7 @@ export type CurriculumItem = { number: number; title: string; slug?: string };
 export const curriculum: CurriculumItem[] = [
   { number: 1, title: "偵察と情報収集" },
   { number: 2, title: "SQL インジェクション", slug: "sqli" },
-  { number: 3, title: "クロスサイトスクリプティング (XSS)" },
+  { number: 3, title: "クロスサイトスクリプティング (XSS)", slug: "xss" },
   { number: 4, title: "認証・セッション管理の不備" },
   { number: 5, title: "アクセス制御の不備 (IDOR)" },
   { number: 6, title: "CSRF" },

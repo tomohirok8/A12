@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>発展: ようこそページ(DOM ベース XSS)</h1>
+<p>URL の <code>#</code> 以降の名前を表示するページです。サーバーは何もしておらず、ブラウザの JavaScript(<a href="{{ url_for('static', filename='welcome.js') }}">welcome.js</a>)だけで表示しています。</p>
+<p id="greeting"></p>
+<script src="{{ url_for('static', filename='welcome.js') }}"></script>
+{% endblock %}
