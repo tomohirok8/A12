@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>アクセス制御の不備 (IDOR) 演習ラボ</h1>
+<p>社員が経費を申請し、上長が承認する、小さな経費精算システムです。</p>
+<p>あなたのアカウント: <code>alice</code> / <code>alice-password</code>(開発部の一般社員。上長は bob 課長)</p>
+<ul>
+  <li><strong>課題1:</strong> 自分の申請の URL を観察し、見てはいけない<strong>社長の社外秘の申請</strong>のメモに書かれたフラグを取る</li>
+  <li><strong>課題2:</strong> 本来は上長しかできない「承認」を、<strong>自分の申請に対して自分で</strong>実行し、監査アラートに出るフラグを取る</li>
+</ul>
+<p>上長の画面がどう見えるかを確かめたいときは、上長 <code>bob</code> / <code>bob-password</code> でもログインできます(bob で承認してもフラグは出ません)。</p>
+<h2>社員と承認ルール</h2>
+<table>
+  <tr><th>社員番号</th><th>名前</th><th>上長(承認者)</th></tr>
+  {% for u in users.values() %}
+  <tr><td>{{ u.id }}</td><td>{{ u.name }}</td><td>{{ users[u.manager].name if u.manager else "—" }}</td></tr>
+  {% endfor %}
+</table>
+<p>申請を見られるのは<strong>申請者本人と、その上長だけ</strong>。承認できるのは<strong>申請者の上長だけ</strong>です(…という仕様のはずです)。</p>
+{% endblock %}

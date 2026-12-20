@@ -77,6 +77,8 @@ npm run dev
 # 2. 演習ラボを起動(リポジトリのルートで、テーマごとにサービス名を指定)
 docker compose up -d --build lab-sqli   # SQL インジェクション → http://127.0.0.1:8002
 docker compose up -d --build lab-xss    # XSS → http://127.0.0.1:8003
+docker compose up -d --build lab-auth   # 認証・セッション管理の不備 → http://127.0.0.1:8004
+docker compose up -d --build lab-idor   # アクセス制御の不備 (IDOR) → http://127.0.0.1:8005
 
 # 終わったらラボを破棄
 docker compose down
@@ -103,6 +105,7 @@ docker compose down
 - [x] テーマ 2: SQL インジェクション(解説・クイズ・ラボ・防御)
 - [x] テーマ 3: クロスサイトスクリプティング (XSS)(解説・クイズ・ラボ・防御)
 - [x] テーマ 4: 認証・セッション管理の不備(解説・クイズ・ラボ・防御)
+- [x] テーマ 5: アクセス制御の不備 (IDOR)(解説・クイズ・ラボ・防御)
 - [ ] その他のテーマ
 
 ## 参考

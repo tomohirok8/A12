@@ -6,7 +6,7 @@ export const curriculum: CurriculumItem[] = [
   { number: 2, title: "SQL インジェクション", slug: "sqli" },
   { number: 3, title: "クロスサイトスクリプティング (XSS)", slug: "xss" },
   { number: 4, title: "認証・セッション管理の不備", slug: "auth" },
-  { number: 5, title: "アクセス制御の不備 (IDOR)" },
+  { number: 5, title: "アクセス制御の不備 (IDOR)", slug: "idor" },
   { number: 6, title: "CSRF" },
   { number: 7, title: "SSRF" },
   { number: 8, title: "OS コマンドインジェクション" },

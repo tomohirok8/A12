@@ -1,0 +1,25 @@
+{
+  "slug": "idor",
+  "number": 5,
+  "title": "アクセス制御の不備 (IDOR)",
+  "summary": "ログインした利用者に「何をしてよいか」の確認が抜けていると、URL や API の番号を書き換えるだけで他人のデータを見たり、権限のない操作をしたりできてしまう脆弱性です。",
+  "owasp": "A01:2021 アクセス制御の不備",
+  "lab": {
+    "url": "http://127.0.0.1:8005",
+    "service": "lab-idor",
+    "dir": "labs/05-idor"
+  },
+  "flags": [
+    {
+      "id": "idor",
+      "label": "課題1: 番号を書き換えて社長の社外秘の申請を見る",
+      "sha256": "900ca6115ffd7b87ea0bc609271d2903d6f8cdc7b3270811286a6482b80333fe"
+    },
+    {
+      "id": "approve",
+      "label": "課題2: 承認 API を直接呼んで自分の申請を自分で承認する",
+      "sha256": "a80b4b8005feb7f29affdc578929629bdbc12a9cbec89b725dd553ea6b78fb60"
+    }
+  ],
+  "quizPassScore": 0.8
+}
