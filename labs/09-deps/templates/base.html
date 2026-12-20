@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}DocShare 社内資料共有(演習ラボ){% endblock %}</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 780px; margin: 2rem auto; padding: 0 1rem; color: #222; }
+    header { display: flex; gap: 1rem; align-items: baseline; border-bottom: 1px solid #ddd; padding-bottom: .5rem; flex-wrap: wrap; }
+    header strong { font-size: 1.2rem; }
+    header .me { margin-left: auto; font-size: .9rem; }
+    header form { display: inline; }
+    .warn { background: #fff4e5; border: 1px solid #f0b46c; padding: .5rem .75rem; border-radius: 6px; font-size: .9rem; }
+    .error { color: #b00020; }
+    .flag { font-family: monospace; font-size: 1.1rem; background: #eaf7ee; border: 1px solid #8fd19e; padding: .5rem .75rem; border-radius: 6px; }
+    code { font-family: monospace; background: #f3f3f3; padding: 0 .25rem; border-radius: 3px; }
+    label { display: block; margin: .5rem 0 .2rem; }
+    input[type=text], input[type=password] { width: 100%; padding: .4rem; box-sizing: border-box; }
+    button { margin-top: .75rem; padding: .4rem 1rem; }
+    .card { border: 1px solid #ddd; border-radius: 8px; padding: .75rem 1rem; margin: 1rem 0; }
+    .note { font-size: .9rem; color: #555; }
+    table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+    th, td { border-bottom: 1px solid #eee; padding: .3rem .5rem; text-align: left; }
+    footer { margin-top: 3rem; border-top: 1px solid #eee; padding-top: .5rem; font-size: .8rem; color: #777; }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>📁 DocShare</strong>
+    <a href="/">資料一覧</a>
+    <a href="/admin">管理</a>
+    <span class="me">
+      {% if g.user %}
+        <code>{{ g.user.username }}</code> としてログイン中(role: <code>{{ g.user.role }}</code>)
+        <form method="post" action="/logout"><button type="submit" style="margin: 0; padding: .1rem .5rem;">ログアウト</button></form>
+      {% else %}
+        <a href="/login">ログイン</a>
+      {% endif %}
+    </span>
+  </header>
+  <p class="warn">⚠️ これは学習用にわざと脆弱に作ったアプリです。localhost 以外に公開しないでください。</p>
+  {% block content %}{% endblock %}
+  <footer>DocShare 社内資料共有 ・ <a href="/licenses">利用しているオープンソース</a></footer>
+</body>
+</html>

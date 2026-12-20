@@ -1,0 +1,26 @@
+{% extends "db_base.html" %}
+{% block content %}
+<form method="get">
+  <label>パッケージ名・キーワード <input type="text" name="q" value="{{ q }}" placeholder="a12-safefiles"></label>
+  <label>バージョン <input type="text" name="version" value="{{ version }}" placeholder="1.2.0" size="8"></label>
+  <button type="submit">検索</button>
+</form>
+<p class="note">💡 バージョンも入れると、そのバージョンが影響を受けるかどうかを表示します。</p>
+{% if version_error %}<p class="error">{{ version_error }}</p>{% endif %}
+
+<p>{{ advisories|length }} 件</p>
+{% for a in advisories %}
+<div class="card">
+  <div class="note"><a href="/advisories/{{ a.id }}">{{ a.id }}</a> ・ <code>{{ a.package }}</code> ・ 公開 {{ a.published }}</div>
+  <h3><span class="sev sev-{{ a.severity }}">{{ a.severity }}</span> {{ a.title }}</h3>
+  <div class="note">影響を受けるバージョン:
+    {% for r in a.affected %}{{ r.introduced }} 以上 {% if r.fixed %}{{ r.fixed }} 未満{% endif %}{% if not loop.last %}、{% endif %}{% endfor %}
+    {% if a.applies is defined %}
+      ・ {{ version }} は {% if a.applies %}<span class="yes">影響を受けます</span>{% else %}<span class="no">影響を受けません</span>{% endif %}
+    {% endif %}
+  </div>
+</div>
+{% else %}
+<p class="note">見つかりませんでした。</p>
+{% endfor %}
+{% endblock %}

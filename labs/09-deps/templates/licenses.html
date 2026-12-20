@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}利用しているオープンソース - DocShare(演習ラボ){% endblock %}
+{% block content %}
+<h1>利用しているオープンソース</h1>
+<p>DocShare {{ app_version }} は、次のオープンソースソフトウェアを利用しています。各ソフトウェアの作者に感謝します。</p>
+<table>
+  <tr><th>名前</th><th>バージョン</th><th>ライセンス</th></tr>
+  {% for lib in libs %}
+  <tr><td><code>{{ lib.name }}</code></td><td>{{ lib.version }}</td><td>{% if lib.name == "flask" %}BSD-3-Clause{% else %}MIT{% endif %}</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "db_base.html" %}
+{% block title %}{{ adv.id }} - A12 脆弱性データベース(模擬){% endblock %}
+{% block content %}
+<p class="note">{{ adv.id }}</p>
+<h1><span class="sev sev-{{ adv.severity }}">{{ adv.severity }}</span> {{ adv.title }}</h1>
+<table>
+  <tr><th>パッケージ</th><td><code>{{ adv.package }}</code></td></tr>
+  <tr><th>影響を受ける<br>バージョン</th><td>{% for r in adv.affected %}{{ r.introduced }} 以上 {% if r.fixed %}{{ r.fixed }} 未満{% endif %}<br>{% endfor %}</td></tr>
+  <tr><th>修正版</th><td>{% for r in adv.affected %}{% if r.fixed %}<strong>{{ r.fixed }}</strong> {% endif %}{% endfor %}</td></tr>
+  <tr><th>深刻度</th><td>{{ adv.severity }}(CVSS 基本値 {{ adv.cvss }})</td></tr>
+  <tr><th>種類</th><td>{{ adv.cwe }}</td></tr>
+  <tr><th>公開日</th><td>{{ adv.published }}</td></tr>
+</table>
+<h2>概要</h2>
+<p>{{ adv.summary }}</p>
+<h2>詳細</h2>
+{% for d in adv.details %}<p>{{ d }}</p>{% endfor %}
+<h2>対策</h2>
+<p>{{ adv.remediation }}</p>
+<h2>参考</h2>
+<ul>{% for r in adv.references %}<li>{{ r }}</li>{% endfor %}</ul>
+{% endblock %}
