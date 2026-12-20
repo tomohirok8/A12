@@ -1,0 +1,25 @@
+{
+  "slug": "xss",
+  "number": 3,
+  "title": "クロスサイトスクリプティング (XSS)",
+  "summary": "利用者の入力が HTML やスクリプトとしてブラウザで実行されてしまう脆弱性。セッション Cookie の窃取やなりすましにつながります。",
+  "owasp": "A03:2021 インジェクション",
+  "lab": {
+    "url": "http://127.0.0.1:8003",
+    "service": "lab-xss",
+    "dir": "labs/03-xss"
+  },
+  "flags": [
+    {
+      "id": "reflected",
+      "label": "課題1: 反射型 XSS で管理者に alert を出させる",
+      "sha256": "aa6590046daf1f0b18b4a0e516594e008266f5ae1767e41db515491e91b3bc83"
+    },
+    {
+      "id": "stored",
+      "label": "課題2: 格納型 XSS でセッションを盗み、管理者になりすます",
+      "sha256": "35dc720d07581b95a44a45d2702ca34dec05ac9153e0b64c3f9916f87487fab5"
+    }
+  ],
+  "quizPassScore": 0.8
+}

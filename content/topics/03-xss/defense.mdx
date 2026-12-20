@@ -1,0 +1,95 @@
+## 根本対策: 出力するときにエスケープする
+
+XSS の原因は「HTML と入力値を 1 つの文字列に混ぜる」ことでした。
+**エスケープ**は、HTML で特別な意味を持つ文字を、ただの文字として表示される表現に置き換える処理です。
+
+| 文字 | エスケープ後 |
+|------|------|
+| `<` | `&lt;` |
+| `>` | `&gt;` |
+| `&` | `&amp;` |
+| `"` | `&quot;` |
+| `'` | `&#39;` |
+
+エスケープした `&lt;script&gt;` はブラウザに「`<script>` という文字」として表示され、タグとしては解釈されません。
+
+```python
+from markupsafe import Markup, escape
+
+# ❌ 脆弱: 入力をそのまま HTML に入れ、Markup で「安全な HTML」扱いにしている
+message = Markup(f"「{q}」の検索結果")
+
+# ✅ 安全: 入力をエスケープしてから埋め込む
+message = Markup("「{}」の検索結果").format(q)   # format は値を自動でエスケープする
+message = Markup("「") + escape(q) + Markup("」の検索結果")  # 同じ意味
+```
+
+<Callout type="point">
+エスケープは「入力を受け取ったとき」ではなく、**「HTML に出力するとき」に、出力する場所に合わせて**行います。
+同じデータでも、HTML に出すとき・JSON で返すとき・CSV に書くときで必要な処理が違うからです。
+</Callout>
+
+### テンプレートの自動エスケープを無効にしない
+
+最近のテンプレートエンジンやフレームワークは、標準で自動エスケープします。XSS の多くは、それを**わざわざ無効にする機能**から生まれます。
+
+| 言語・フレームワーク | 自動エスケープされる書き方 | 無効にする(危険な)書き方 |
+|----|----|----|
+| Python (Jinja2 / Flask) | `{{ value }}` | `{{ value\|safe }}`、`Markup(...)` |
+| JavaScript (React) | `<p>{value}</p>` | `dangerouslySetInnerHTML` |
+| ブラウザの JavaScript | `el.textContent = value` | `el.innerHTML = value`、`document.write` |
+| PHP | `htmlspecialchars($v, ENT_QUOTES)` | `echo $v;` |
+| Ruby on Rails | `<%= value %>` | `raw`、`.html_safe` |
+
+自組織のコードを点検するときは、まずこれらの「危険な書き方」を `grep` で探すのが近道です。
+
+## HTML を受け付けたいとき: 許可リストで通す
+
+掲示板で `<b>` や `<i>` を使わせたい、というように HTML の一部を受け付けたい場合は、**全体をエスケープしてから、許可したものだけを戻す**(許可リスト)考え方をとります。
+`<script>` や `onerror` を「消す」(拒否リスト)方法は、書き方のバリエーションが無数にあるため必ず抜けが出ます。
+
+本格的に HTML を受け付けるなら、実績のある**サニタイザ**を使いましょう(Python なら `nh3`、ブラウザなら `DOMPurify` など)。
+
+## 多層防御
+
+エスケープが第一ですが、万一の抜けに備えて次も組み合わせます。
+
+- **Cookie の HttpOnly 属性** — JavaScript から Cookie を読めなくし、セッションを盗まれにくくする。あわせて `Secure`(HTTPS のみで送る)と `SameSite`(他サイトからの送信を制限)も付ける
+- **CSP (Content-Security-Policy)** — 例えば `script-src 'self'` で、自サイトの `.js` ファイル以外(インラインの `<script>` や `onerror`)をブラウザに実行させない。エスケープ漏れがあってもスクリプトが動かない可能性が高くなる
+- **入力値の検証** — URL は `https://` で始まるか、などを確認する(これだけでは対策にならないので補助として)
+- **WAF や監視** — 攻撃の兆候を検知する(根本対策の代わりにはならない)
+
+<Callout type="warn">
+HttpOnly は「Cookie を盗まれる」被害を防ぐだけで、XSS 自体は残ります。攻撃者のスクリプトは、利用者になりかわって投稿や設定変更を実行できてしまいます。
+必ずエスケープで XSS そのものをなくしましょう。
+</Callout>
+
+## 実習: ラボを修正する
+
+1. `labs/03-xss/app.py` を開き、`TODO(防御)` と書かれた 3 か所を修正します。保存するとラボが自動で再起動します
+   - `search_message` — 検索キーワードをエスケープしてから埋め込む
+   - `render_post_body` — 投稿全体をエスケープしてから、`<b>` `<i>` だけを戻す
+   - `SESSION_COOKIE_HTTPONLY` — `True` にする
+2. ブラウザで、さっきの攻撃がもう通らないことを確かめます(再起動するとログインが切れるので、もう一度ログインしてください)
+3. 防御チェックを実行します
+
+```bash
+docker compose exec lab-xss python check_defense.py
+```
+
+通常の検索や投稿(`<b>` の装飾も含む)が今まで通り動くこと、攻撃が通らないことの両方を確認します。後半は管理者ボットに実際にページを開かせて確かめるので、数秒かかります。すべて ✓ になったら、下のボタンで完了を記録しましょう。
+
+<details>
+<summary>うまくいかないとき(模範解答)</summary>
+
+`labs/03-xss/solution/app.py` に模範解答があります。`git diff --no-index labs/03-xss/app.py labs/03-xss/solution/app.py` で差分を見比べてみましょう。
+模範解答には、多層防御として CSP ヘッダを付ける処理も入っています。CSP を付けた状態で、発展課題の DOM ベース XSS(`/welcome#<img src=x onerror=alert(1)>`)を「管理者に報告」してみると、`welcome.js` を直していなくても alert が出なくなることを確かめられます。
+</details>
+
+## まとめ
+
+- XSS は「HTML と入力値を混ぜる」ことで起き、利用者のブラウザで攻撃者のスクリプトが動く
+- 対策の中心は、出力する場所に合わせたエスケープ。テンプレートの自動エスケープを無効にする機能を安易に使わない
+- HTML を受け付けるなら許可リスト方式のサニタイザを使う
+- HttpOnly・CSP を重ねて、万一のときの被害を小さくする
+- 自組織のシステムでは、まず `|safe`、`Markup(`、`innerHTML`、`dangerouslySetInnerHTML` などを探すところから始めましょう

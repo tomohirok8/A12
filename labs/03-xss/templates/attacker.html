@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}攻撃者の受信箱{% endblock %}
+{% block content %}
+<div class="evil">
+<h1>😈 攻撃者の受信箱</h1>
+<p>攻撃者が用意したサーバーのつもりのページです。<code>/attacker/collect?...</code> にアクセスがあると、URL の <code>?</code> 以降がここに記録されます。</p>
+<p>本物の攻撃では、ここは <code>https://evil.example/</code> のような<strong>攻撃者自身のドメイン</strong>です。このラボでは、外部に通信しないよう同じアプリの中に置いています。</p>
+<form method="post" action="{{ url_for('attacker_clear') }}"><button type="submit">記録を消去</button></form>
+{% for item in inbox %}
+  <pre>[{{ item.time }}] {{ item.query }}</pre>
+{% else %}
+  <p>まだ何も届いていません。</p>
+{% endfor %}
+</div>
+{% endblock %}

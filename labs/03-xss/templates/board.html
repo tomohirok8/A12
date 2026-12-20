@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>課題2: 掲示板</h1>
+{% if user %}
+<form method="post">
+  <label for="body">投稿する(<code>&lt;b&gt;</code> と <code>&lt;i&gt;</code> で装飾できます)</label>
+  <textarea id="body" name="body" rows="3"></textarea>
+  <button type="submit">投稿</button>
+</form>
+{% else %}
+<p><a href="{{ url_for('login') }}">ログイン</a>すると投稿できます(alice / alice-password)。</p>
+{% endif %}
+
+{% for p in posts %}
+<div class="post">
+  <div class="meta">{{ p.author }} · {{ p.time }}</div>
+  <div class="body">{{ p.html }}</div>
+</div>
+{% endfor %}
+
+<form method="post" action="{{ url_for('report') }}" class="inline">
+  <input type="hidden" name="url" value="/board">
+  <button type="submit">管理者に掲示板を見てもらう</button>
+</form>
+<form method="post" action="{{ url_for('board_reset') }}" class="inline">
+  <button type="submit">掲示板を初期状態に戻す</button>
+</form>
+{% endblock %}

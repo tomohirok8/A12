@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>管理者に報告</h1>
+<p>「おかしなページがある」と管理者に URL を伝えると、管理者(ボット)がログインした状態でそのページを開きます。</p>
+<form method="post">
+  <label for="url">URL(このラボのページだけ)</label>
+  <input type="text" id="url" name="url" value="{{ url }}" placeholder="http://127.0.0.1:8003/search?q=..." autocomplete="off">
+  <button type="submit">管理者に見てもらう</button>
+</form>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+{% if result %}
+  <h2>結果</h2>
+  <p>管理者が開いたページ: <code>{{ path }}</code></p>
+  {% if not result.ok %}
+    <p class="error" id="result" data-ok="0">管理者のブラウザでエラーが起きました: {{ result.error }}</p>
+  {% elif result.dialogs %}
+    <p class="ok" id="result" data-ok="1" data-alert="1">管理者のブラウザで alert などのダイアログが {{ result.dialogs|length }} 回表示されました。スクリプトが実行されています!</p>
+    <ul>{% for d in result.dialogs %}<li>メッセージ: <code>{{ d }}</code></li>{% endfor %}</ul>
+  {% else %}
+    <p id="result" data-ok="1" data-alert="0">管理者はページを見ましたが、ダイアログは表示されませんでした。</p>
+  {% endif %}
+  {% if flag %}<p>課題1のフラグです。学習アプリに入力してください。</p><p class="flag">{{ flag }}</p>{% endif %}
+  <p>スクリプトが外部に何かを送ったかどうかは、<a href="{{ url_for('attacker') }}">攻撃者の受信箱</a>で確認できます。</p>
+{% endif %}
+{% endblock %}

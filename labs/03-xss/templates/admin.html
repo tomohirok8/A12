@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>管理者ページ</h1>
+{% if flag %}
+  <p>ようこそ、管理者さん。課題2のフラグです。学習アプリに入力してください。</p>
+  <p class="flag">{{ flag }}</p>
+{% else %}
+  <p class="error">管理者だけが見られるページです。{% if user %}(いまは {{ user.username }} でログインしています){% endif %}</p>
+{% endif %}
+{% endblock %}
