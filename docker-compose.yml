@@ -116,3 +116,68 @@ services:
       interval: 10s
       timeout: 3s
       retries: 3
+
+  lab-ssrf:
+    build: ./labs/07-ssrf
+    ports:
+      # コンテナの中と外で同じポート番号にしているので、http://127.0.0.1:8007/... はどちらから見ても同じこのアプリです
+      - "127.0.0.1:8007:8007"
+    volumes:
+      # 防御編で app.py を手元で編集すると、コンテナ内に即反映されます
+      - ./labs/07-ssrf/app.py:/lab/app.py:ro
+    networks:
+      # default: あなたのブラウザから開くため / ssrf-internal: 内部サーバー(社内 Wiki・メタデータ)とつながる
+      - default
+      - ssrf-internal
+    depends_on:
+      - ssrf-wiki
+      - ssrf-metadata
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8007/healthz')"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
+  # ↓ SSRF ラボの内部サーバー。ports を書いていないので、外(あなたのブラウザ)からは開けません。
+  #   lab-ssrf と同じ内部ネットワーク(ssrf-internal)の中からだけ、ホスト名で届きます。
+  ssrf-wiki:
+    build: ./labs/07-ssrf/internal
+    command: ["python", "wiki.py"]
+    networks:
+      ssrf-internal:
+        aliases:
+          - wiki.internal
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+  ssrf-metadata:
+    build: ./labs/07-ssrf/internal
+    command: ["python", "metadata.py"]
+    networks:
+      ssrf-internal:
+        aliases:
+          - metadata.internal
+    # 一般ユーザーでもポート 80 で待ち受けられるようにします(本物のメタデータサービスと同じ http://ホスト名/ で届くように)
+    sysctls:
+      net.ipv4.ip_unprivileged_port_start: 0
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+networks:
+  # internal: true のネットワークは、外(ホストやインターネット)との出入りができません。
+  # 「社外からは届かない社内ネットワーク」の代わりです。
+  ssrf-internal:
+    internal: true
