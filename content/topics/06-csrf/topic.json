@@ -23,5 +23,22 @@
   ],
   "quizPassScore": 0.8,
   "recommendedLevel": 7,
-  "skill": "CSRF"
+  "skill": "CSRF",
+  "ura": {
+    "title": "見せかけの鍵",
+    "summary": "「CSRF 対策をした」はずの操作でも、守り方を間違えていれば破られます。状態を変える GET(トークンでは守れない)と、送信値と Cookie の一致しか見ない double submit トークン(攻撃者が同じ値を仕込める)を突きます。",
+    "requiredLevel": 9,
+    "flags": [
+      {
+        "id": "getcsrf",
+        "label": "裏課題1: 状態を変える GET で送金させる",
+        "sha256": "d5e71c66784ae217cd036ea8348ff710765d57a3fda8ddb048fad0849651f5f8"
+      },
+      {
+        "id": "double",
+        "label": "裏課題2: double submit トークンの突破",
+        "sha256": "8213f995259493c95056c12ea7294af486e90bf07526035c062aefb15be7949b"
+      }
+    ]
+  }
 }

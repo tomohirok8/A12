@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>確定送金</h1>
+{% if done %}
+  <p class="ok">送金が完了しました。</p>
+{% else %}
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+  <p>CSRF トークンで保護しています(送信値と Cookie <code>ura_csrf</code> の一致を確認します)。</p>
+  <form method="post" action="{{ url_for('ura.pay') }}">
+    <input type="hidden" name="csrf_token" value="{{ token }}">
+    <label for="to">振込先の口座番号</label>
+    <input type="text" id="to" name="to" value="2001" autocomplete="off">
+    <label for="amount">金額</label>
+    <input type="text" id="amount" name="amount" value="10000" autocomplete="off">
+    <button type="submit">送金する</button>
+  </form>
+{% endif %}
+<p><a href="{{ url_for('mypage') }}">マイページへ</a></p>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>裏ステージ: 見せかけの鍵</h1>
+<p>本編と同じ「A12 ネット銀行」(ログイン状態も口座も同じ)に、新しい送金機能が2つ増えました。どちらも開発者は「CSRF 対策をした」つもりですが、守りきれていません。攻撃者のサイト(<code>http://127.0.0.1:8016/</code>)で罠のページを書き、アリスに送って試します。</p>
+<table>
+  <tr><th>裏課題</th><th>機能</th><th>ねらい</th></tr>
+  <tr><td>1</td><td><code>/ura/quickpay</code>(クイック送金)</td><td>GET で送金できるため、トークンでは守れない。<code>&lt;img&gt;</code> だけでアリスに送金させる</td></tr>
+  <tr><td>2</td><td><code>/ura/pay</code>(確定送金)</td><td>CSRF トークンはあるが「送信値 == Cookie」しか見ない。攻撃者が同じ値を仕込んで突破する</td></tr>
+</table>
+<p>どちらも、攻撃者マロリー(口座 2001、<code>mallory</code> / <code>mallory-password</code>)の口座へアリス(口座 1001)から送金させるのがゴールです。成功したらマロリーでログインし、<a href="{{ url_for('ura.receipts') }}">入金確認</a>でフラグを確認します。</p>
+<p class="muted">攻撃がうまくいかなくなったら、銀行トップの「ラボを初期化」で残高を戻せます。</p>
+{% endblock %}
