@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>アプリのログ</h1>
+<p class="note">いま動いている TeamDesk のログ(<code>/tmp/teamdesk/app.log</code>)の、新しい 200 行です。セキュリティ担当と管理者が見られます。</p>
+<pre class="log">{% for line in lines %}{{ line }}
+{% endfor %}</pre>
+{% endblock %}

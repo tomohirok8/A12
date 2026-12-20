@@ -83,6 +83,7 @@ docker compose up -d --build lab-csrf   # CSRF → 銀行 http://127.0.0.1:8006 
 docker compose up -d --build lab-ssrf   # SSRF → http://127.0.0.1:8007(内部サーバーは外から開けません)
 docker compose up -d --build lab-cmdi   # OS コマンドインジェクション → http://127.0.0.1:8008(外部と通信できない内部ネットワークで動きます)
 docker compose up -d --build lab-deps   # 脆弱な依存ライブラリ → http://127.0.0.1:8009 / 模擬の脆弱性データベース http://127.0.0.1:8019
+docker compose up -d --build lab-logging  # ログと監視 → http://127.0.0.1:8010
 
 # 終わったらラボを破棄
 docker compose down
@@ -114,6 +115,7 @@ docker compose down
 - [x] テーマ 7: SSRF(解説・クイズ・ラボ・防御)
 - [x] テーマ 8: OS コマンドインジェクション(解説・クイズ・ラボ・防御)
 - [x] テーマ 9: 脆弱な依存ライブラリ(解説・クイズ・ラボ・防御)
+- [x] テーマ 10: ログと監視(解説・クイズ・ラボ・防御)
 - [ ] その他のテーマ
 
 ## 参考

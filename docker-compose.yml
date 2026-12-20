@@ -255,6 +255,28 @@ services:
       timeout: 3s
       retries: 3
 
+  lab-logging:
+    build: ./labs/10-logging
+    ports:
+      - "127.0.0.1:8010:8010"   # TeamDesk 社内ポータル(わざと不備を残したアプリ)
+    volumes:
+      # 防御編で app.py を手元で編集すると、コンテナ内に即反映されます
+      - ./labs/10-logging/app.py:/lab/app.py:ro
+    read_only: true
+    tmpfs:
+      - /tmp   # アプリのログ(/tmp/teamdesk/app.log)はここに書かれ、破棄すると消えます
+    pids_limit: 64
+    mem_limit: 256m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8010/healthz')"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
 networks:
   # internal: true のネットワークは、外(ホストやインターネット)との出入りができません。
   # 「社外からは届かない社内ネットワーク」の代わりです。
