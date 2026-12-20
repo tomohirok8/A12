@@ -1,0 +1,10 @@
+{% extends "ura/base.html" %}
+{% block content %}
+<h1>裏ステージ: 鍵のかけ忘れ</h1>
+<p>本編と同じラボ(lab-auth)の中にある、別の会員ポータルです。ログイン自体はパスワードをハッシュ化していて、連番セッションIDでもありません。それでも、認証まわりの「作り込みの甘さ」が2つ残っています。</p>
+<table>
+  <tr><td>裏課題1</td><td><a href="{{ url_for('ura.forgot') }}">パスワード再設定</a></td><td>再設定トークンの弱さを突いて、admin のパスワードを変えて乗っ取る</td></tr>
+  <tr><td>裏課題2</td><td><a href="{{ url_for('ura.login') }}">ログイン(保持)</a></td><td>「ログインしたまま」Cookie を偽造して admin としてマイページを開く</td></tr>
+</table>
+<p class="muted">一般会員: <code>carol</code> / <code>carol-password</code>。admin のパスワードは起動のたびにランダムです。本編とはユーザーもログイン状態も別です。</p>
+{% endblock %}

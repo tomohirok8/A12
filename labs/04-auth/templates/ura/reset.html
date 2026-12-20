@@ -1,0 +1,17 @@
+{% extends "ura/base.html" %}
+{% block content %}
+<h1>パスワード再設定</h1>
+{% if done %}
+  <p class="ok">{{ username }} さんのパスワードを変更しました。<a href="{{ url_for('ura.login') }}">ログイン</a>してください。</p>
+{% elif valid %}
+  <p>{{ username }} さんの新しいパスワードを設定します。</p>
+  {% if message %}<p class="error">{{ message }}</p>{% endif %}
+  <form method="post" action="{{ url_for('ura.reset', username=username, token=token) }}">
+    <label for="new_password">新しいパスワード(4文字以上)</label>
+    <input type="password" id="new_password" name="new_password">
+    <button type="submit">変更する</button>
+  </form>
+{% else %}
+  <p class="error">トークンが正しくありません。</p>
+{% endif %}
+{% endblock %}

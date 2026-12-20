@@ -1,0 +1,20 @@
+{% extends "ura/base.html" %}
+{% block content %}
+<h1>パスワード再設定</h1>
+<p>登録済みのユーザー名を入力すると、再設定用のリンクを「メールで送信」します。</p>
+<form method="post">
+  <label for="username">ユーザー名</label>
+  <input type="text" id="username" name="username" autocomplete="off">
+  <button type="submit">再設定リンクを送る</button>
+</form>
+{% if sent %}
+  {% if sent.token %}
+    <p class="ok">{{ sent.username }} さん宛てに再設定リンクを送信しました。</p>
+    <p class="muted">学習用に、<strong>自分のアカウントの場合だけ</strong>トークンをここに表示します(本物のサービスでは本人のメールにしか送られません)。</p>
+    <p>トークン: <span class="mono">{{ sent.token }}</span></p>
+    <p><a href="{{ url_for('ura.reset', username=sent.username, token=sent.token) }}">このトークンで再設定する</a></p>
+  {% else %}
+    <p class="muted">そのユーザー名宛てにリンクを送信しました(登録があれば)。</p>
+  {% endif %}
+{% endif %}
+{% endblock %}

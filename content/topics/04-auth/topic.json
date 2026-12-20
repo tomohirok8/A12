@@ -23,5 +23,22 @@
   ],
   "quizPassScore": 0.8,
   "recommendedLevel": 5,
-  "skill": "認証突破"
+  "skill": "認証突破",
+  "ura": {
+    "title": "鍵のかけ忘れ",
+    "summary": "ログイン自体は正しく作られていても、その周りの「パスワード再設定」や「ログインしたまま」の仕組みが甘いと、認証はまるごと回避されます。トークンとCookieの作り方の落とし穴を突きます。",
+    "requiredLevel": 7,
+    "flags": [
+      {
+        "id": "reset",
+        "label": "裏課題1: 予測可能な再設定トークンで乗っ取る",
+        "sha256": "58479fe5bb94f6481f4b8edffa94831515c251bf712540522ad3cd84d6df81b6"
+      },
+      {
+        "id": "remember",
+        "label": "裏課題2: 「ログインしたまま」Cookieの偽造",
+        "sha256": "2b543cbb6fdeb1cf2ef16060b25c19355191701472255869f546fd00363ddceb"
+      }
+    ]
+  }
 }
