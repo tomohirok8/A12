@@ -21,5 +21,7 @@
       "sha256": "2082cc7552b98889031c9213d0b7fd244548bace3f3db675f26c270a0d60692d"
     }
   ],
-  "quizPassScore": 0.8
+  "quizPassScore": 0.8,
+  "recommendedLevel": 8,
+  "skill": "SSRF"
 }

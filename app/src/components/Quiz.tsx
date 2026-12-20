@@ -3,15 +3,19 @@
 import { useState, useTransition } from "react";
 import { gradeQuiz, type QuizResult } from "@/lib/actions";
 import type { PublicQuizQuestion } from "@/lib/content";
+import { emitReward } from "./reward";
 
 export function Quiz({
   slug,
   questions,
   passScore,
+  boss,
 }: {
   slug: string;
   questions: PublicQuizQuestion[];
   passScore: number;
+  /** 試練の相手の名前 */
+  boss: string;
 }) {
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [result, setResult] = useState<QuizResult | null>(null);
@@ -20,7 +24,9 @@ export function Quiz({
 
   const submit = () =>
     startTransition(async () => {
-      setResult(await gradeQuiz(slug, answers));
+      const r = await gradeQuiz(slug, answers);
+      setResult(r);
+      emitReward(r.reward);
     });
 
   const retry = () => {
@@ -29,8 +35,29 @@ export function Quiz({
     window.scrollTo({ top: 0 });
   };
 
+  // 1問正解するごとに番人へダメージ。合格ラインに届けば撃破
+  const correct = result?.results.filter((r) => r.correct).length ?? 0;
+  const hp = result ? (result.passed ? 0 : Math.max(5, Math.round((1 - correct / questions.length) * 100))) : 100;
+
   return (
     <div className="quiz">
+      <div className={`boss ${result ? (result.passed ? "defeated" : "survived") : ""}`}>
+        <div className="boss-name">
+          <span className="boss-icon" aria-hidden>
+            {result?.passed ? "💥" : "👾"}
+          </span>
+          {boss}
+          {result && (
+            <span className="boss-damage">
+              {result.passed ? " を倒した!" : ` に ${correct} 回の攻撃が命中…まだ倒れない`}
+            </span>
+          )}
+        </div>
+        <div className="hp-bar" title={`HP ${hp}%`}>
+          <div className="hp-fill" style={{ width: `${hp}%` }} />
+        </div>
+        {!result && <p className="muted">1問正解するごとに攻撃が命中します。正答率 {Math.round(passScore * 100)}% 以上で撃破です。</p>}
+      </div>
       {result && (
         <div className={`quiz-summary ${result.passed ? "ok" : "ng"}`}>
           {questions.length} 問中 {result.results.filter((r) => r.correct).length} 問正解(

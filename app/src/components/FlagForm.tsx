@@ -1,9 +1,19 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { submitFlag, type FlagResult } from "@/lib/actions";
+import { submitFlag, submitUraFlag, type FlagResult } from "@/lib/actions";
+import { emitReward } from "./reward";
 
-export function FlagForm({ slug, flags }: { slug: string; flags: { label: string; captured: boolean }[] }) {
+export function FlagForm({
+  slug,
+  flags,
+  ura = false,
+}: {
+  slug: string;
+  flags: { label: string; captured: boolean }[];
+  /** true なら裏ステージのフラグとして提出する */
+  ura?: boolean;
+}) {
   const [value, setValue] = useState("");
   const [result, setResult] = useState<FlagResult | null>(null);
   const [pending, startTransition] = useTransition();
@@ -13,7 +23,7 @@ export function FlagForm({ slug, flags }: { slug: string; flags: { label: string
       <ul className="flag-list">
         {flags.map((f) => (
           <li key={f.label} className={f.captured ? "captured" : ""}>
-            {f.captured ? "🚩" : "⬜"} {f.label}
+            {f.captured ? "💎" : "📦"} {f.label}
           </li>
         ))}
       </ul>
@@ -21,8 +31,9 @@ export function FlagForm({ slug, flags }: { slug: string; flags: { label: string
         onSubmit={(e) => {
           e.preventDefault();
           startTransition(async () => {
-            const r = await submitFlag(slug, value);
+            const r = await (ura ? submitUraFlag : submitFlag)(slug, value);
             setResult(r);
+            emitReward(r.reward);
             if (r.ok) setValue("");
           });
         }}

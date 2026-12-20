@@ -21,5 +21,7 @@
       "sha256": "fe4014e7678024a634b5cc78c0fbc873aa418daa1362e7441ebc879b20006d51"
     }
   ],
-  "quizPassScore": 0.8
+  "quizPassScore": 0.8,
+  "recommendedLevel": 11,
+  "skill": "ログ分析"
 }

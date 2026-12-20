@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getTopic } from "@/lib/content";
 import { steps } from "@/lib/curriculum";
-import { topicProgress } from "@/lib/progress";
+import { getPlayer } from "@/lib/rpg";
 import { StepTabs } from "./StepTabs";
 
 export const dynamic = "force-dynamic";
@@ -17,16 +17,21 @@ export default async function TopicLayout({
   const { slug } = await params;
   const topic = await getTopic(slug);
   if (!topic) notFound();
-  const p = topicProgress(topic);
+  const me = (await getPlayer()).topics.find((t) => t.topic.slug === slug)!;
+  const p = me.progress;
 
   return (
     <>
       <p className="breadcrumb">
-        <Link href="/">カリキュラム</Link> / テーマ {topic.number}
+        <Link href="/">ワールドマップ</Link> / ステージ {topic.number}
       </p>
       <h1>{topic.title}</h1>
       {topic.owasp && <p className="muted">OWASP Top 10: {topic.owasp}</p>}
-      <StepTabs slug={slug} steps={steps.map((s) => ({ ...s, done: p.done[s.id] }))} />
+      <StepTabs
+        slug={slug}
+        steps={steps.map((s) => ({ ...s, done: p.done[s.id] }))}
+        ura={topic.ura ? { locked: me.ura === "sealed" || me.ura === "locked", done: me.ura === "cleared" } : null}
+      />
       {children}
     </>
   );

@@ -18,7 +18,7 @@ function getDb(): DatabaseSync {
     db.exec(`
       CREATE TABLE IF NOT EXISTS progress (
         topic TEXT NOT NULL,
-        item TEXT NOT NULL,          -- explain / quiz / flag:<id> / defense
+        item TEXT NOT NULL,          -- explain / quiz / flag:<id> / defense / ura:flag:<id>
         score REAL,                  -- クイズの正答率(0〜1)。それ以外は NULL
         completed_at TEXT NOT NULL,
         PRIMARY KEY (topic, item)

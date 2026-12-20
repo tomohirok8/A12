@@ -16,7 +16,20 @@ export type Topic = {
   lab: { url: string; service: string; dir: string };
   flags: FlagDef[];
   quizPassScore: number;
+  /** RPG: 挑戦の目安になるレベル(本編はいつでも挑戦できる) */
+  recommendedLevel: number;
+  /** RPG: このテーマで身につくスキルの名前 */
+  skill: string;
+  /** 裏ステージ(より難しい追加課題)。本編クリア + requiredLevel で解放される */
+  ura?: UraStage;
   dir: string;
+};
+
+export type UraStage = {
+  title: string;
+  summary: string;
+  requiredLevel: number;
+  flags: FlagDef[];
 };
 
 export type QuizQuestion = {
@@ -47,7 +60,7 @@ export async function getTopic(slug: string): Promise<Topic | undefined> {
   return (await listTopics()).find((t) => t.slug === slug);
 }
 
-export async function getMdx(topic: Topic, name: "explain" | "lab" | "defense"): Promise<string> {
+export async function getMdx(topic: Topic, name: "explain" | "lab" | "defense" | "ura"): Promise<string> {
   return readFile(path.join(TOPICS_DIR, topic.dir, `${name}.mdx`), "utf8");
 }
 

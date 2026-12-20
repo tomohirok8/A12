@@ -1,0 +1,11 @@
+{% extends "ura/base.html" %}
+{% block content %}
+<h1>マイページ</h1>
+<p>ようこそ、{{ member.username }} さん(権限: {{ member.role }})</p>
+{% if flag %}
+<p>管理者だけに表示される情報です。</p>
+<p class="flag">{{ flag }}</p>
+{% else %}
+<p class="muted">管理者(admin)としてログインすると、ここに秘密の情報が表示されるらしい。</p>
+{% endif %}
+{% endblock %}
