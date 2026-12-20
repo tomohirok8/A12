@@ -1,0 +1,120 @@
+:root {
+  --bg: #0f1419;
+  --panel: #161d26;
+  --border: #2a3441;
+  --text: #e6edf3;
+  --muted: #8b98a8;
+  --accent: #3fb950;
+  --accent-strong: #2ea043;
+  --warn: #d29922;
+  --danger: #f85149;
+  --code-bg: #0b0f14;
+  --link: #58a6ff;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); }
+body {
+  font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif;
+  line-height: 1.8;
+}
+a { color: var(--link); }
+h1, h2, h3 { line-height: 1.4; }
+.muted { color: var(--muted); font-size: .9rem; }
+
+.site-header { border-bottom: 1px solid var(--border); padding: .75rem 1.5rem; background: var(--panel); }
+.logo { color: var(--accent); font-weight: 700; text-decoration: none; font-family: ui-monospace, monospace; }
+.container { max-width: 860px; margin: 0 auto; padding: 1.5rem; }
+.site-footer {
+  max-width: 860px; margin: 3rem auto 2rem; padding: 1rem 1.5rem; color: var(--muted);
+  font-size: .8rem; border-top: 1px solid var(--border);
+}
+
+.hero p { color: var(--muted); }
+.lead { font-size: 1.05rem; }
+.breadcrumb { color: var(--muted); font-size: .85rem; margin: 0; }
+
+.button {
+  display: inline-block; background: var(--accent-strong); color: #fff; border: none; border-radius: 6px;
+  padding: .55rem 1.2rem; font-size: 1rem; cursor: pointer; text-decoration: none; margin-top: 1rem;
+}
+.button:hover { background: var(--accent); }
+.flag-box .button { margin-top: 0; }
+.button:disabled { background: #30363d; color: var(--muted); cursor: not-allowed; }
+.button.secondary { background: #30363d; }
+.link-button { background: none; border: none; color: var(--muted); text-decoration: underline; cursor: pointer; font-size: .85rem; }
+.done-badge { color: var(--accent); font-weight: 600; margin-top: 1rem; }
+.reset { margin-top: 2rem; }
+
+.curriculum { list-style: none; padding: 0; }
+.curriculum-item {
+  display: flex; align-items: center; gap: 1rem; padding: .75rem 1rem; border: 1px solid var(--border);
+  border-radius: 8px; margin-bottom: .5rem; background: var(--panel);
+}
+.curriculum-item.disabled { opacity: .5; }
+.curriculum-item .num { font-family: ui-monospace, monospace; color: var(--muted); width: 1.5rem; }
+.curriculum-item .title { flex: 1; }
+.curriculum-item .status { color: var(--muted); font-size: .85rem; }
+.steps-mini { display: flex; gap: 4px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--border); display: inline-block; }
+.dot.done { background: var(--accent); }
+
+.step-tabs { display: flex; gap: .5rem; margin: 1rem 0 1.5rem; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+.step-tab {
+  padding: .5rem 1rem; color: var(--muted); text-decoration: none; border-bottom: 2px solid transparent; display: flex;
+  gap: .4rem; align-items: center;
+}
+.step-tab.active { color: var(--text); border-bottom-color: var(--accent); }
+.step-num {
+  display: inline-flex; width: 1.4rem; height: 1.4rem; border-radius: 50%; background: var(--border);
+  justify-content: center; align-items: center; font-size: .75rem;
+}
+.step-tab.done .step-num { background: var(--accent-strong); color: #fff; }
+
+.overview-steps li { margin-bottom: .4rem; }
+.overview-steps li.done a { color: var(--accent); }
+.done-mark { color: var(--accent); }
+
+.pager { display: flex; justify-content: space-between; margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+
+/* MDX 本文 */
+.prose code { background: var(--code-bg); padding: .1rem .35rem; border-radius: 4px; font-size: .9em; }
+.prose pre { background: var(--code-bg); border: 1px solid var(--border); padding: 1rem; border-radius: 6px; overflow-x: auto; line-height: 1.5; }
+.prose pre code { padding: 0; background: none; }
+.prose table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .92rem; }
+.prose th, .prose td { border: 1px solid var(--border); padding: .4rem .6rem; text-align: left; vertical-align: top; }
+.prose th { background: var(--panel); }
+.prose details { background: var(--panel); border: 1px solid var(--border); border-radius: 6px; padding: .5rem 1rem; margin: .5rem 0; }
+.prose summary { cursor: pointer; color: var(--muted); }
+.callout { border-left: 4px solid var(--link); background: var(--panel); padding: .75rem 1rem; margin: 1rem 0; border-radius: 0 6px 6px 0; }
+.callout p { margin: .3rem 0; }
+.callout-point { border-left-color: var(--accent); }
+.callout-warn { border-left-color: var(--warn); }
+.callout-label { font-size: .8rem; color: var(--muted); }
+
+/* クイズ */
+.quiz ol { padding-left: 1.2rem; }
+.quiz-question { margin-bottom: 1.5rem; }
+.quiz-text { white-space: pre-wrap; font-weight: 600; }
+.choices { display: flex; flex-direction: column; gap: .4rem; }
+.choice { border: 1px solid var(--border); border-radius: 6px; padding: .45rem .75rem; cursor: pointer; display: flex; gap: .5rem; align-items: center; }
+.choice.correct { border-color: var(--accent); background: rgba(63, 185, 80, .12); }
+.choice.wrong { border-color: var(--danger); background: rgba(248, 81, 73, .12); }
+.explanation { font-size: .92rem; padding: .5rem .75rem; border-radius: 6px; background: var(--panel); }
+.explanation.ok { color: var(--accent); }
+.explanation.ng { color: #ffa198; }
+.quiz-summary { padding: .75rem 1rem; border-radius: 6px; margin-bottom: 1rem; font-weight: 600; }
+.quiz-summary.ok { background: rgba(63, 185, 80, .15); border: 1px solid var(--accent); }
+.quiz-summary.ng { background: rgba(210, 153, 34, .15); border: 1px solid var(--warn); }
+
+/* フラグ提出 */
+.flag-box { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.25rem; margin-top: 1rem; }
+.flag-list { list-style: none; padding: 0; margin: 0 0 .5rem; }
+.flag-list li.captured { color: var(--accent); }
+.flag-box form { display: flex; gap: .5rem; align-items: center; margin-top: 1rem; }
+.flag-input {
+  flex: 1; background: var(--code-bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px;
+  padding: .55rem .75rem; font-family: ui-monospace, monospace;
+}
+.msg-ok { color: var(--accent); }
+.msg-ng { color: var(--danger); }

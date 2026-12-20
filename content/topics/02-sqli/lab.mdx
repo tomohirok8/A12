@@ -1,0 +1,72 @@
+## 準備
+
+このラボは、わざと脆弱に作った小さな Web ショップです。Docker で手元に起動します。
+
+```bash
+# リポジトリのルートで
+docker compose up -d --build lab-sqli
+```
+
+ブラウザで [http://127.0.0.1:8002](http://127.0.0.1:8002) を開きます。終わったら `docker compose down` で破棄できます(データは毎回初期化されます)。
+
+<Callout type="warn">
+ラボのポートは `127.0.0.1` に限定してあります。`docker-compose.yml` の `ports` を書き換えて外部に公開しないでください。
+また、`labs/02-sqli/seed.py` と `solution/` には答えが書いてあるので、終わるまで見ないようにしましょう。
+</Callout>
+
+ラボの各ページには、学習のために**実際に実行された SQL 文**が表示されます。入力が SQL のどこに入るのかを見ながら考えましょう。
+
+## 課題1: ログイン認証の回避
+
+**ゴール:** パスワードを知らずに `admin` としてログインし、マイページに表示されるフラグを取る。
+
+まずは `alice` / `alice-password` で普通にログインして、表示される SQL 文を確認しましょう。
+
+<details>
+<summary>ヒント1</summary>
+
+ユーザー名に `'` を 1 文字だけ入れてみましょう。何が起きますか?
+</details>
+
+<details>
+<summary>ヒント2</summary>
+
+`--` 以降はコメントとして無視されます。パスワードの条件を「なかったこと」にできないでしょうか。
+</details>
+
+<details>
+<summary>答え</summary>
+
+ユーザー名に `admin' --` または `' OR 1=1 --` と入力します(パスワードは何でもよい)。
+</details>
+
+## 課題2: UNION による情報の抜き出し
+
+**ゴール:** 商品検索の結果に、`secrets` テーブル(列: `name`, `value`)の中身を表示させてフラグを取る。
+
+<details>
+<summary>ヒント1</summary>
+
+まず `セキュリティ` で普通に検索し、SQL 文の形と、SELECT している列の数を確認しましょう。
+</details>
+
+<details>
+<summary>ヒント2</summary>
+
+`UNION SELECT` は列の数を元の SELECT と合わせる必要があります。後ろに続く `%' AND hidden = 0` は `--` で消しましょう。
+</details>
+
+<details>
+<summary>答え</summary>
+
+検索欄に `' UNION SELECT name, value FROM secrets --` と入力します。
+</details>
+
+### 発展(任意)
+
+- `' OR 1=1 --` で検索すると、非公開の商品が見えてしまいます。なぜでしょう?
+- SQLite では `sqlite_master` というテーブルに全テーブルの定義が入っています。`' UNION SELECT name, sql FROM sqlite_master --` で何がわかるか試してみましょう。テーブル名を知らない状態からの偵察はこうして行います。
+
+## フラグを提出する
+
+取ったフラグ(`A12{...}` の形の文字列)を下のフォームに入力してください。

@@ -1,0 +1,77 @@
+## 根本対策: パラメータ化クエリ
+
+SQL インジェクションの原因は「命令と入力値を 1 つの文字列に混ぜる」ことでした。
+**パラメータ化クエリ(プレースホルダ)**は、SQL 文と値を**別々に**データベースに渡す仕組みです。
+値はどんな文字を含んでいても「ただのデータ」として扱われ、SQL の命令として解釈されることはありません。
+
+```python
+# ❌ 脆弱: 文字列連結
+sql = f"SELECT * FROM users WHERE username = '{username}' AND password = '{password}'"
+db.execute(sql)
+
+# ✅ 安全: プレースホルダ(?)で値を別に渡す
+sql = "SELECT * FROM users WHERE username = ? AND password = ?"
+db.execute(sql, (username, password))
+```
+
+<Callout type="point">
+`'` を `''` に置き換える「エスケープ」を自分で書く方法もありますが、文字コードやデータベースの種類ごとの違いで抜けが出やすく、おすすめできません。
+言語やライブラリが用意しているプレースホルダを使うのが鉄則です。
+</Callout>
+
+主な言語での書き方の例です。
+
+| 言語・ライブラリ | 書き方 |
+|------------------|--------|
+| Python (sqlite3) | `cur.execute("... WHERE id = ?", (user_id,))` |
+| Node.js (pg) | `client.query("... WHERE id = $1", [userId])` |
+| Java (JDBC) | `PreparedStatement` と `setString(1, id)` |
+| PHP (PDO) | `$pdo->prepare("... WHERE id = :id")` と `execute(['id' => $id])` |
+
+ORM(Prisma、SQLAlchemy、ActiveRecord など)も内部でプレースホルダを使います。ただし、ORM でも**生の SQL を書ける機能**に文字列連結で値を入れれば、同じ脆弱性が生まれます。
+
+## LIKE 検索の注意点
+
+`LIKE '%キーワード%'` の `%` は、SQL 文ではなく**渡す値の側**に付けます。
+
+```python
+sql = "SELECT name, price FROM products WHERE name LIKE ? AND hidden = 0"
+db.execute(sql, (f"%{keyword}%",))
+```
+
+これでインジェクションは防げます。さらに丁寧にするなら、入力に含まれる `%` や `_`(LIKE のワイルドカード)もエスケープして、利用者が意図しない検索をできないようにします。
+
+## 多層防御
+
+パラメータ化クエリが第一ですが、万一の抜けに備えて次も組み合わせます。
+
+- **エラー詳細を見せない** — データベースのエラーはログにだけ残し、利用者には一般的なメッセージを返す
+- **最小権限** — アプリの DB アカウントには必要なテーブルへの必要な操作だけを許可する(`DROP` や他テーブルの参照をさせない)
+- **入力値の検証** — ID は数値か、長さは妥当か、などを確認する(これだけでは対策にならないので補助として)
+- **パスワードのハッシュ化** — 万一漏れても悪用されにくくする(bcrypt や Argon2 を使う)
+- **WAF や監視** — 攻撃の兆候を検知する(根本対策の代わりにはならない)
+
+## 実習: ラボを修正する
+
+1. `labs/02-sqli/app.py` を開き、`TODO(防御)` と書かれた 2 か所(`find_user` と `search_products`)をパラメータ化クエリに書き換えます。保存するとラボが自動で再起動します
+2. ブラウザで、さっきの攻撃がもう通らないことを確かめます
+3. 防御チェックを実行します
+
+```bash
+docker compose exec lab-sqli python check_defense.py
+```
+
+通常のログインや検索が今まで通り動くこと、攻撃が通らないことの両方を確認します。すべて ✓ になったら、下のボタンで完了を記録しましょう。
+
+<details>
+<summary>うまくいかないとき(模範解答)</summary>
+
+`labs/02-sqli/solution/app.py` に模範解答があります。`git diff --no-index labs/02-sqli/app.py labs/02-sqli/solution/app.py` で差分を見比べてみましょう。
+</details>
+
+## まとめ
+
+- SQL インジェクションは「命令とデータを混ぜる」ことで起きる
+- 対策の中心はパラメータ化クエリ。エスケープの自作や入力チェックだけに頼らない
+- エラー表示の抑制、最小権限、監視を重ねて被害を小さくする
+- 自組織のシステムでは、まず「文字列連結で SQL を作っている箇所」を探すところから始めましょう(`grep` で `execute(f"` や `+ "'"` を探すのも有効です)
