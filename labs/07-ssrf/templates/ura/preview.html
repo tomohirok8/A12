@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>裏課題1: 承認済みリンクのプレビュー</h1>
+<p>セキュリティ強化のため、<strong>承認済みドメイン(owasp.org, ipa.go.jp など)を含む URL</strong>だけをプレビューできます。</p>
+<form method="post">
+  <label for="url">URL</label>
+  <input type="text" id="url" name="url" value="{{ url }}" placeholder="https://owasp.org/..." required>
+  <button type="submit">プレビュー</button>
+</form>
+{% if result %}
+<h2>結果</h2>
+{% if result.error %}
+  <p class="error">{{ result.error }}</p>
+{% else %}
+  <div class="card">
+    <div class="title">{{ result.title or "(タイトルなし)" }}</div>
+    {% if result.description %}<div>{{ result.description }}</div>{% endif %}
+    <div class="url">{{ result.url }}</div>
+    {% if result.raw %}<details open><summary>取得した内容</summary><pre>{{ result.raw }}</pre></details>{% endif %}
+  </div>
+{% endif %}
+{% endif %}
+<p><a href="/ura/">裏ステージのトップへ</a></p>
+{% endblock %}

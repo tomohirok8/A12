@@ -23,5 +23,22 @@
   ],
   "quizPassScore": 0.8,
   "recommendedLevel": 8,
-  "skill": "SSRF"
+  "skill": "SSRF",
+  "ura": {
+    "title": "門番をだます",
+    "summary": "本編の反省で入れた「強化したつもり」の URL フィルターを突きます。承認済みドメインを“含むか”だけ見る許可リスト(ユーザー情報で回避)と、ホスト名の完全一致で見る拒否リスト(末尾ドットで回避)の弱点を学びます。",
+    "requiredLevel": 10,
+    "flags": [
+      {
+        "id": "userinfo",
+        "label": "裏課題1: 許可リストをユーザー情報で回避",
+        "sha256": "2b2873b8d06363796f82a44e8ea2398788ce7aad3f981bec7f1acc25f5400be6"
+      },
+      {
+        "id": "norm",
+        "label": "裏課題2: 拒否リストを別表記(末尾ドット)で回避",
+        "sha256": "4eec6204c61255a2a50021ccedd1c8017ee328490e4724c7c188e81e3dc26003"
+      }
+    ]
+  }
 }

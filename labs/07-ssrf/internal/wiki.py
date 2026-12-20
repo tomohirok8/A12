@@ -6,7 +6,7 @@ Docker の内部ネットワークだけに置かれ、外(あなたのブラウ
 
 from flask import Flask
 
-from flags import FLAG_WIKI
+from flags import FLAG_FINANCE, FLAG_WIKI
 
 app = Flask(__name__)
 
@@ -74,6 +74,22 @@ def admin():
 <table border="1">
   <tr><th>管理者用 API トークン</th><td>{FLAG_WIKI}</td></tr>
   <tr><th>バックアップ先</th><td>s3://a12-wiki-backup/(社内限定)</td></tr>
+</table>
+""",
+    )
+
+
+@app.route("/finance")
+def finance():
+    # 社外秘。社内ネットワークからのアクセスなので認証なしで出してしまう(裏課題1のターゲット)
+    return page(
+        "財務メモ(社外秘)",
+        "来期の予算と、未公表の買収案件。",
+        f"""
+<p>このページは社外秘です。社内ネットワークからのアクセスなので認証なしで表示しています。</p>
+<table border="1">
+  <tr><th>社外秘 Wiki トークン</th><td>{FLAG_FINANCE}</td></tr>
+  <tr><th>メモ</th><td>来期予算は確定前。リンク共有ボードには貼らないこと。</td></tr>
 </table>
 """,
     )
