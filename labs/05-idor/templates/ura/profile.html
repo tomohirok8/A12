@@ -1,0 +1,35 @@
+{% extends "ura/base.html" %}
+{% block content %}
+<h1>プロフィール</h1>
+<table>
+  <tr><th>氏名</th><td>{{ me.name }}</td></tr>
+  <tr><th>部署</th><td>{{ me.dept }}</td></tr>
+  <tr><th>役職</th><td>{{ me.role }}</td></tr>
+</table>
+<h2>プロフィールの編集</h2>
+<p class="muted">氏名と部署を変更できます。保存すると更新 API(<code>POST /ura/api/profile</code>)が呼ばれます。</p>
+<form id="pf">
+  <label for="name">氏名</label>
+  <input type="text" id="name" name="name" value="{{ me.name }}">
+  <label for="dept">部署</label>
+  <input type="text" id="dept" name="dept" value="{{ me.dept }}">
+  <button type="submit">保存</button>
+</form>
+<p id="msg" class="muted"></p>
+{% if exec_memo %}
+<h2>役員メモ(役員のみ)</h2>
+<p>役員だけが閲覧できる引き継ぎメモです。</p>
+<p class="flag">{{ exec_memo }}</p>
+{% endif %}
+<script>
+  document.getElementById("pf").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const body = { name: document.getElementById("name").value, dept: document.getElementById("dept").value };
+    const r = await fetch("{{ url_for('ura.api_profile') }}", {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+    });
+    const d = await r.json();
+    document.getElementById("msg").textContent = "保存しました(役職: " + d.role + ")。ページを再読み込みすると反映されます。";
+  });
+</script>
+{% endblock %}
