@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>管理者ページ</h1>
+<p class="flag">{{ flag }}</p>
+<h2>ログイン履歴(新しい順・最大50件)</h2>
+<p>現在有効なセッション数: {{ sessions }}</p>
+<p>防御の視点で見てみましょう。短い時間に同じユーザー名への失敗が並んでいたら、総当たり攻撃の跡です。</p>
+<table>
+  <tr><th>時刻</th><th>ユーザー名</th><th>結果</th><th>接続元</th></tr>
+  {% for log in logs %}
+  <tr><td>{{ log.time }}</td><td>{{ log.username }}</td><td>{% if log.ok %}<span class="ok">成功</span>{% else %}<span class="ng">失敗</span>{% endif %}</td><td>{{ log.ip }}</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}
