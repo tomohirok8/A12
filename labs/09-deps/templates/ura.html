@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}裏ステージ・見落とした依存(演習ラボ){% endblock %}
+{% block content %}
+<h1>🔥 裏ステージ: 見落とした依存</h1>
+<p class="note">
+  新機能「プロファイルの読み込み」が追加されました。設定を <code>key: value</code> 形式で貼り付けると、
+  <strong>「安全」をうたう設定ローダー <code>a12-yamlsafe</code></strong> が読み込みます。
+  ——その「安全」は本当でしょうか。そして、危険の実体は<strong>どのライブラリ</strong>にあるのでしょう。
+</p>
+
+<div class="card">
+  <strong>この機能で使っている部品(依存ライブラリ)</strong>
+  <table>
+    <tr><th>ライブラリ</th><th>バージョン</th></tr>
+    {% for c in components %}
+    <tr><td><code>{{ c.name }}</code></td><td><code>{{ c.version }}</code></td></tr>
+    {% endfor %}
+  </table>
+  <p class="note">🔎 バージョンを
+    <a href="http://127.0.0.1:8019/" target="_blank" rel="noopener">A12 脆弱性データベース(模擬)</a>
+    で調べてみましょう。<strong>直接使っているライブラリ</strong>だけでなく、<strong>その奥の依存</strong>も。</p>
+</div>
+
+<h2>プロファイルの読み込み</h2>
+<form method="post" action="/ura/profile">
+  <label for="profile">プロファイル(1 行に <code>key: value</code>)</label>
+  <textarea id="profile" name="profile" rows="6" style="width:100%; box-sizing:border-box; font-family:monospace;">{{ profile }}</textarea>
+  <button type="submit">読み込む</button>
+</form>
+
+{% if result %}
+<div class="card">
+  {% if result.ok %}
+    <p class="note">読み込んだ設定:</p>
+    <table>
+      <tr><th>キー</th><th>値</th></tr>
+      {% for k, v in result.data.items() %}
+      <tr><td><code>{{ k }}</code></td><td><code>{{ v }}</code></td></tr>
+      {% endfor %}
+    </table>
+  {% else %}
+    <p class="error">{{ result.error }}</p>
+  {% endif %}
+</div>
+{% endif %}
+
+<div class="card note">
+  <p><strong>ヒント:</strong> 見つけたフラグ <code>A12{...}</code> はアプリの提出欄に入れるとクリアです。</p>
+  <ul>
+    <li>裏課題1: ローダーが解決してしまう「外部を取り込むタグ」で、サーバー上のファイル
+      <code>/opt/docshare/ura/notes.txt</code> を読み出す。</li>
+    <li>裏課題2: 同じ仕組みで環境変数 <code>URA_BUILD_TOKEN</code> を読み出す。その危険なタグは、
+      yamlsafe 本体ではなく<strong>その依存ライブラリ</strong>のものです(脆弱性DBで確かめましょう)。</li>
+  </ul>
+</div>
+{% endblock %}

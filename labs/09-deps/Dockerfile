@@ -13,8 +13,9 @@ RUN for pkg in /build/packages/*/; do pip wheel --no-cache-dir --no-deps -w /whe
 # 3) requirements.txt に書かれたバージョンを入れます。
 #    --no-index: PyPI は見に行かず、社内パッケージ置き場(/wheelhouse)だけから入れます。
 #    (同じ名前のパッケージを PyPI に置かれて、そちらが入ってしまう「依存関係の取り違え」を防ぐため)
-COPY requirements.txt .
-RUN pip install --no-cache-dir --no-index --find-links /wheelhouse -r requirements.txt
+COPY requirements.txt ura-requirements.txt ./
+RUN pip install --no-cache-dir --no-index --find-links /wheelhouse -r requirements.txt \
+ && pip install --no-cache-dir --no-index --find-links /wheelhouse -r ura-requirements.txt
 
 COPY . .
 # 資料置き場(/srv/docshare/files)と、そのとなりのアーカイブ(/srv/docshare/files-archive)、管理者ページのフラグを置きます
@@ -23,6 +24,8 @@ RUN mkdir -p /srv/docshare /opt/docshare \
  && mv /lab/data/files /srv/docshare/files \
  && mv /lab/secret/files-archive /srv/docshare/files-archive \
  && mv /lab/secret/admin-flag.txt /opt/docshare/admin-flag.txt \
+ && mkdir -p /opt/docshare/ura \
+ && mv /lab/secret/ura_notes.txt /opt/docshare/ura/notes.txt \
  && chmod -R a+rX,go-w /srv/docshare /opt/docshare \
  && find /srv/docshare /opt/docshare -type f -exec chmod 444 {} + \
  && rm -rf /lab/secret /lab/data /lab/packages \

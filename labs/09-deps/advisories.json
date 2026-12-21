@@ -9,7 +9,12 @@
       "cvss": 9.1,
       "cwe": "CWE-347: 暗号署名の不適切な検証",
       "published": "2026-11-02",
-      "affected": [{ "introduced": "0.8.0", "fixed": "1.0.0" }],
+      "affected": [
+        {
+          "introduced": "0.8.0",
+          "fixed": "1.0.0"
+        }
+      ],
       "summary": "decode() が、ヘッダーの alg が none(大文字・小文字は問わない)のトークンを、署名を確かめずに正しいトークンとして受け付けます。algorithms 引数を指定していても防げません。",
       "details": [
         "JWT は「ヘッダー.ペイロード.署名」の 3 つを「.」でつないだ文字列で、ヘッダーとペイロードは JSON を Base64URL で表したものです。",
@@ -17,7 +22,10 @@
         "攻撃者は、ペイロード(例: 利用者名や権限)を好きな内容に書き換え、ヘッダーを alg: none にして署名を空にしたトークンを作るだけで、なりすましができます。署名の鍵を知る必要はありません。"
       ],
       "remediation": "1.0.0 以降に更新してください。1.0.0 では decode() の algorithms 引数が必須になったため、アプリ側で decode(token, key, algorithms=[\"HS256\"]) のように使うアルゴリズムを指定する変更も必要です。",
-      "references": ["RFC 7519(JSON Web Token)6. Unsecured JWTs", "CHANGELOG(minijwt 1.0.0)"]
+      "references": [
+        "RFC 7519(JSON Web Token)6. Unsecured JWTs",
+        "CHANGELOG(minijwt 1.0.0)"
+      ]
     },
     {
       "id": "A12-ADV-2026-0007",
@@ -27,7 +35,12 @@
       "cvss": 7.5,
       "cwe": "CWE-22: パス名の不適切な制限(パストラバーサル)",
       "published": "2026-10-15",
-      "affected": [{ "introduced": "1.2.0", "fixed": "1.2.1" }],
+      "affected": [
+        {
+          "introduced": "1.2.0",
+          "fixed": "1.2.1"
+        }
+      ],
       "summary": "safe_join(base, name) は、つなげたパスが base の中にあるかを「文字列の前方一致」で確かめています。そのため、base と名前の先頭が同じ兄弟ディレクトリ(例: base が /data/files のときの /data/files-old や /data/files2)の中のファイルを、base の中にあるものとして許してしまいます。",
       "details": [
         "1.2.0 では、../ を解決した最終的なパスが base の文字列で始まっていれば、安全とみなします。",
@@ -35,7 +48,9 @@
         "影響を受けるのは、base と同じ場所に、base の名前で始まるディレクトリがある場合です(バックアップ・アーカイブ・古いバージョンなどでよくある名前の付け方です)。"
       ],
       "remediation": "1.2.1 以降に更新してください。関数の名前や引数は変わらないので、アプリのコードの変更は不要です。",
-      "references": ["CHANGELOG(safefiles 1.2.1)"]
+      "references": [
+        "CHANGELOG(safefiles 1.2.1)"
+      ]
     },
     {
       "id": "A12-ADV-2025-0031",
@@ -45,13 +60,20 @@
       "cvss": 7.5,
       "cwe": "CWE-22: パス名の不適切な制限(パストラバーサル)",
       "published": "2025-06-20",
-      "affected": [{ "introduced": "1.0.0", "fixed": "1.1.0" }],
+      "affected": [
+        {
+          "introduced": "1.0.0",
+          "fixed": "1.1.0"
+        }
+      ],
       "summary": "safe_join() が ../ だけを確かめていて、..\\ を見落としていました。Windows のサーバーでは、..\\..\\ で基準ディレクトリの外のファイルを読めます。",
       "details": [
         "Windows では「\\」もディレクトリの区切りとして扱われるため、..\\ は ../ と同じ意味になります。"
       ],
       "remediation": "1.1.0 以降に更新してください。",
-      "references": ["CHANGELOG(safefiles 1.1.0)"]
+      "references": [
+        "CHANGELOG(safefiles 1.1.0)"
+      ]
     },
     {
       "id": "A12-ADV-2026-0009",
@@ -61,11 +83,20 @@
       "cvss": 5.3,
       "cwe": "CWE-400: リソースの過剰な消費",
       "published": "2026-10-28",
-      "affected": [{ "introduced": "2.0.0", "fixed": "2.3.4" }],
+      "affected": [
+        {
+          "introduced": "2.0.0",
+          "fixed": "2.3.4"
+        }
+      ],
       "summary": "ページ数を極端に大きく偽った PDF を渡すと、サムネイル生成が終わらず CPU を使い続けます。",
-      "details": ["アップロードされた PDF のサムネイルを作る機能で、サービス停止(DoS)を起こされるおそれがあります。"],
+      "details": [
+        "アップロードされた PDF のサムネイルを作る機能で、サービス停止(DoS)を起こされるおそれがあります。"
+      ],
       "remediation": "2.3.4 以降に更新してください。",
-      "references": ["CHANGELOG(pdfthumb 2.3.4)"]
+      "references": [
+        "CHANGELOG(pdfthumb 2.3.4)"
+      ]
     },
     {
       "id": "A12-ADV-2026-0014",
@@ -75,11 +106,72 @@
       "cvss": 6.1,
       "cwe": "CWE-93: CRLF シーケンスの不適切な無害化",
       "published": "2026-11-20",
-      "affected": [{ "introduced": "0.1.0", "fixed": "0.4.2" }],
+      "affected": [
+        {
+          "introduced": "0.1.0",
+          "fixed": "0.4.2"
+        }
+      ],
       "summary": "send() の件名に改行(CR LF)が含まれていると、Bcc などのヘッダーを追加されます。問い合わせフォームなどから迷惑メールの送信に悪用されるおそれがあります。",
-      "details": ["件名や宛先を利用者の入力から作っている場合に影響があります。"],
+      "details": [
+        "件名や宛先を利用者の入力から作っている場合に影響があります。"
+      ],
       "remediation": "0.4.2 以降に更新してください。",
-      "references": ["CHANGELOG(mailer 0.4.2)"]
+      "references": [
+        "CHANGELOG(mailer 0.4.2)"
+      ]
+    },
+    {
+      "id": "A12-ADV-2026-0021",
+      "package": "a12-yamlsafe",
+      "title": "「safe」を名乗る設定ローダーが、信頼できない !include タグでファイルを読み出す",
+      "severity": "高",
+      "cvss": 8.2,
+      "cwe": "CWE-502: 信頼できないデータのデシリアライズ",
+      "published": "2026-12-05",
+      "affected": [
+        {
+          "introduced": "0.0.0",
+          "fixed": "1.0.0"
+        }
+      ],
+      "summary": "load() が、設定値に書かれた «!タグ»(!include・!env など)を、呼び出し側の許可なしに解決します。!include は指定したパスのファイルの中身を値として取り込むため、信頼できない設定を読み込ませると任意のファイルが漏れます。名前に「safe」と付いていますが安全ではありません。",
+      "details": [
+        "影響を受けるバージョンの load(text) は、値が «!include /パス» のとき、そのファイルを開いて中身を値にします。",
+        "設定の投稿やインポートのように、利用者が設定を与えられる場所があると、サーバー上のファイルを読み出されます。",
+        "危険なタグの実体は、yamlsafe が内部で使う依存ライブラリ a12-tagkit にあります(A12-ADV-2026-0022 も参照)。"
+      ],
+      "remediation": "1.0.0 以降に更新してください。1.0.0 は既定でタグを解決せず、load(text, allow_tags=[...]) で明示的に許可したタグだけを解決します。あわせて依存ライブラリ a12-tagkit も 1.0.0 以上が必要です。",
+      "references": [
+        "CHANGELOG(yamlsafe 1.0.0)",
+        "A12-ADV-2026-0022(a12-tagkit)"
+      ]
+    },
+    {
+      "id": "A12-ADV-2026-0022",
+      "package": "a12-tagkit",
+      "title": "!include・!env タグがファイル内容や環境変数を読み出す(推移的依存で影響)",
+      "severity": "高",
+      "cvss": 8.2,
+      "cwe": "CWE-610: 信頼境界を越えた外部リソースの参照",
+      "published": "2026-12-05",
+      "affected": [
+        {
+          "introduced": "0.0.0",
+          "fixed": "1.0.0"
+        }
+      ],
+      "summary": "tagkit.resolve() が、!include(ファイルの中身を取り込む)と !env(環境変数の値を取り込む)を提供します。これらを使うローダー(例: a12-yamlsafe)に信頼できない入力を渡すと、任意のファイルや環境変数が漏れます。tagkit を直接 requirements に書いていなくても、yamlsafe の依存として入ってくる点に注意してください。",
+      "details": [
+        "!include <パス> は指定ファイルの中身を、!env <変数名> は環境変数の値を、そのまま設定値にします。",
+        "この脆弱性は「直接使っているライブラリ」ではなく「その依存(推移的依存)」にあります。yamlsafe だけを更新しても、tagkit が古いままだと穴は残ります。",
+        "自分のプロジェクトが実際に入れているバージョンは、依存関係ツリー(pip の依存情報・ロックファイル・SBOM)で確認します。"
+      ],
+      "remediation": "1.0.0 以降に更新してください。1.0.0 は危険な !include・!env を削除し、その場で完結する安全なタグ(!int・!bool)だけを残しています。推移的依存なので、ロックファイルや制約ファイルで tagkit のバージョンも固定してください。",
+      "references": [
+        "CHANGELOG(tagkit 1.0.0)",
+        "A12-ADV-2026-0021(a12-yamlsafe)"
+      ]
     }
   ]
 }
