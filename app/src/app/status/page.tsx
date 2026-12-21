@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Stars } from "@/components/Stars";
 import { UraBadge } from "@/components/UraBadge";
+import { WipeSaveButton } from "@/components/WipeSaveButton";
 import { getPlayer, maxTopicXp, titleForLevel, XP, xpToReach } from "@/lib/rpg";
 
 export const dynamic = "force-dynamic";
@@ -106,6 +107,12 @@ export default async function StatusPage() {
       <p className="muted">
         経験値は進捗から計算しています。テーマの進捗をリセットすると、そのテーマで得た経験値も戻ります。
       </p>
+
+      <h2>セーブデータ</h2>
+      <p className="muted">
+        すべての進捗(全テーマ)を消して、レベルを 1 から始め直します。クイズの最高点などの記録もすべて消え、元には戻せません。
+      </p>
+      <WipeSaveButton />
     </>
   );
 }

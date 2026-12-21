@@ -61,3 +61,8 @@ export function saveQuizScore(topic: string, score: number): void {
 export function resetProgress(topic: string): void {
   getDb().prepare("DELETE FROM progress WHERE topic = ?").run(topic);
 }
+
+/** すべての進捗(＝レベル・経験値のもと)を消す。セーブデータの完全リセット。 */
+export function resetAllProgress(): void {
+  getDb().prepare("DELETE FROM progress").run();
+}
