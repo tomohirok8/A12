@@ -36,6 +36,15 @@ docker compose down                     # 停止・破棄(データは毎回初�
 ログインは不要です。`secret/` と `solution/` にはフラグと答えが書かれているので、終わるまで見ないでください。
 確認には `id` や `ls` のような無害なコマンドを使い、`rm -rf` のような壊すコマンドは試さないでください。
 
+### 裏ステージ(学習アプリで本編クリア + Lv 11 で解放)
+
+`http://127.0.0.1:8008/ura/` に、「シェルをやめてリスト渡しにしたから安全」と考えて作り直した診断ツールがあります。シェル経由の注入は塞がれていますが、別の2経路が残っています。
+
+| 裏課題 | ページ | ゴール |
+|--------|--------|--------|
+| 1 | `/ura/fetch` | リスト渡しでも `curl` 自身の `file://` でローカルファイル(`/opt/netdiag/admin.txt`)を読み出す |
+| 2 | `/ura/backup` | `--` の置き忘れを突く引数インジェクション(`tar --checkpoint-action`)でコマンドを実行し、`/opt/netdiag/backup.txt` を読む |
+
 ## 防御
 
 1. `app.py` の `TODO(防御)` と書かれた3か所を修正します(保存すると自動で再起動します)
@@ -62,5 +71,9 @@ git checkout labs/08-cmdi/app.py                       # 脆弱な状態に戻�
 | `gateway/gateway.py` | 中継役(リバースプロキシ)。脆弱にはしていない |
 | `secret/flag.txt` | 課題1のフラグ(ネタバレ注意)。イメージの `/opt/netdiag/flag.txt` に置かれる |
 | `secret/monitor.env` | 課題2のフラグ(ネタバレ注意)。環境変数としてアプリに渡される |
+| `secret/ura_admin.txt` | 裏課題1のフラグ(ネタバレ注意)。イメージの `/opt/netdiag/admin.txt` に置かれる |
+| `secret/ura_backup.txt` | 裏課題2のフラグ(ネタバレ注意)。イメージの `/opt/netdiag/backup.txt` に置かれる |
 | `check_defense.py` | 攻撃が通らなくなったかを確かめるチェックスクリプト |
+| `server.py` | 起動用。本編(`app.py`)に裏ステージを足す |
+| `ura.py` | 裏ステージ(ネタバレ注意)。`app.py` は変更しない |
 | `solution/app.py` | 模範解答(ネタバレ注意) |
