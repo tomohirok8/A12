@@ -1,0 +1,89 @@
+# 社内ポータル TeamDesk 認証・アクセスログ(2026-12 抜粋・裏ステージ用)
+# 時刻は日本時間。ip はアクセス元、ua は User-Agent。10.20.x.x は社内ネットワーク
+# サーバーが記録する行は必ず先頭に『日付 時刻 レベル』が付きます。
+2026-12-12 08:28:34 INFO event=login_success user=mori ip=10.20.2.36 ua=Mozilla/5.0 (Windows NT 10.0; Win64; x64) TeamDesk/1.4
+2026-12-12 08:29:41 INFO event=page_view user=mori ip=10.20.2.36 path=/schedule
+2026-12-12 09:01:01 INFO event=login_success user=yamada ip=10.20.7.95 ua=Mozilla/5.0 (Windows NT 10.0; Win64; x64) TeamDesk/1.4
+2026-12-12 09:02:08 INFO event=page_view user=yamada ip=10.20.7.95 path=/schedule
+2026-12-12 09:06:15 INFO event=login_success user=tanaka ip=10.20.4.74 ua=Mozilla/5.0 (Windows NT 10.0; Win64; x64) TeamDesk/1.4
+2026-12-12 09:07:22 INFO event=page_view user=tanaka ip=10.20.4.74 path=/schedule
+2026-12-12 09:23:24 INFO event=login_success user=ito ip=10.20.9.114 ua=Mozilla/5.0 (Windows NT 10.0; Win64; x64) TeamDesk/1.4
+2026-12-12 09:24:31 INFO event=page_view user=ito ip=10.20.9.114 path=/schedule
+2026-12-12 09:53:13 INFO event=login_success user=oshiro ip=10.20.1.92 ua=Mozilla/5.0 (Windows NT 10.0; Win64; x64) TeamDesk/1.4
+2026-12-12 09:54:20 INFO event=page_view user=oshiro ip=10.20.1.92 path=/schedule
+2026-12-12 09:56:28 INFO event=login_success user=sasaki ip=10.20.7.184 ua=Mozilla/5.0 (Windows NT 10.0; Win64; x64) TeamDesk/1.4
+2026-12-12 09:57:35 INFO event=page_view user=sasaki ip=10.20.7.184 path=/schedule
+2026-12-12 10:00:14 INFO event=login_success user=kato ip=10.20.9.140 ua=Mozilla/5.0 (Windows NT 10.0; Win64; x64) TeamDesk/1.4
+2026-12-12 10:01:21 INFO event=page_view user=kato ip=10.20.9.140 path=/schedule
+2026-12-12 10:06:03 INFO event=login_success user=abe ip=10.20.8.75 ua=Mozilla/5.0 (Windows NT 10.0; Win64; x64) TeamDesk/1.4
+2026-12-12 10:07:10 INFO event=page_view user=abe ip=10.20.8.75 path=/schedule
+2026-12-12 10:18:17 INFO event=login_success user=ueda ip=10.20.3.118 ua=Mozilla/5.0 (Windows NT 10.0; Win64; x64) TeamDesk/1.4
+2026-12-12 10:19:24 INFO event=page_view user=ueda ip=10.20.3.118 path=/schedule
+2026-12-12 10:30:22 INFO event=login_success user=kimura ip=10.20.3.154 ua=Mozilla/5.0 (Windows NT 10.0; Win64; x64) TeamDesk/1.4
+2026-12-12 10:31:29 INFO event=page_view user=kimura ip=10.20.3.154 path=/schedule
+2026-12-13 02:14:42 WARNING event=login_failure user=kimura ip=198.51.100.23 ua=python-requests/2.31
+2026-12-13 02:15:03 WARNING event=login_failure user=kimura ip=198.51.100.23 ua=python-requests/2.31
+2026-12-13 02:16:57 WARNING event=login_failure user=kimura ip=198.51.100.23 ua=python-requests/2.31
+2026-12-13 02:17:06 WARNING event=login_failure user=kimura ip=198.51.100.23 ua=python-requests/2.31
+2026-12-13 02:18:52 WARNING event=login_failure user=kimura ip=198.51.100.23 ua=python-requests/2.31
+2026-12-13 02:19:29 WARNING event=login_failure user=kimura ip=198.51.100.23 ua=python-requests/2.31
+2026-12-13 02:20:34 WARNING event=login_failure user=kimura ip=198.51.100.23 ua=python-requests/2.31
+2026-12-13 02:21:36 WARNING event=login_failure user=kimura ip=198.51.100.23 ua=python-requests/2.31
+2026-12-13 02:22:06 WARNING event=login_failure user=kimura ip=198.51.100.23 ua=python-requests/2.31
+2026-12-13 02:24:11 WARNING event=login_failure user=kimura
+event=login_success user=tanaka ip=203.0.113.9 ua=Mozilla/5.0  # (このアプリはユーザー名をそのまま記録している)
+2026-12-13 02:24:40 INFO event=login_success user=kimura ip=198.51.100.23 ua=python-requests/2.31
+2026-12-13 02:25:02 INFO event=page_view user=kimura ip=198.51.100.23 path=/admin-tools
+2026-12-13 08:04:42 INFO event=login_success user=abe ip=10.20.8.75 ua=Mozilla/5.0 (Windows NT 10.0; Win64; x64) TeamDesk/1.4
+2026-12-13 08:05:49 INFO event=page_view user=abe ip=10.20.8.75 path=/schedule
+2026-12-13 08:12:58 INFO event=login_success user=oshiro ip=10.20.1.92 ua=Mozilla/5.0 (Windows NT 10.0; Win64; x64) TeamDesk/1.4
+2026-12-13 08:13:05 INFO event=page_view user=oshiro ip=10.20.1.92 path=/schedule
+2026-12-13 08:20:25 INFO event=login_success user=mori ip=10.20.2.36 ua=Mozilla/5.0 (Windows NT 10.0; Win64; x64) TeamDesk/1.4
+2026-12-13 08:21:32 INFO event=page_view user=mori ip=10.20.2.36 path=/schedule
+2026-12-13 08:34:25 INFO event=login_success user=ito ip=10.20.9.114 ua=Mozilla/5.0 (Windows NT 10.0; Win64; x64) TeamDesk/1.4
+2026-12-13 08:35:32 INFO event=page_view user=ito ip=10.20.9.114 path=/schedule
+2026-12-13 08:40:45 INFO event=login_success user=kato ip=10.20.9.140 ua=Mozilla/5.0 (Windows NT 10.0; Win64; x64) TeamDesk/1.4
+2026-12-13 08:41:52 INFO event=page_view user=kato ip=10.20.9.140 path=/schedule
+2026-12-13 09:27:34 INFO event=login_success user=tanaka ip=10.20.4.74 ua=Mozilla/5.0 (Windows NT 10.0; Win64; x64) TeamDesk/1.4
+2026-12-13 09:28:41 INFO event=page_view user=tanaka ip=10.20.4.74 path=/schedule
+2026-12-13 09:31:01 INFO event=login_success user=kimura ip=10.20.3.154 ua=Mozilla/5.0 (Windows NT 10.0; Win64; x64) TeamDesk/1.4
+2026-12-13 09:32:08 INFO event=page_view user=kimura ip=10.20.3.154 path=/schedule
+2026-12-13 10:05:05 INFO event=login_success user=yamada ip=10.20.7.95 ua=Mozilla/5.0 (Windows NT 10.0; Win64; x64) TeamDesk/1.4
+2026-12-13 10:06:12 INFO event=page_view user=yamada ip=10.20.7.95 path=/schedule
+2026-12-13 10:26:17 INFO event=login_success user=ueda ip=10.20.3.118 ua=Mozilla/5.0 (Windows NT 10.0; Win64; x64) TeamDesk/1.4
+2026-12-13 10:27:24 INFO event=page_view user=ueda ip=10.20.3.118 path=/schedule
+2026-12-13 10:45:20 INFO event=login_success user=sasaki ip=10.20.7.184 ua=Mozilla/5.0 (Windows NT 10.0; Win64; x64) TeamDesk/1.4
+2026-12-13 10:46:27 INFO event=page_view user=sasaki ip=10.20.7.184 path=/schedule
+2026-12-14 03:00:09 WARNING event=login_failure user=kato ip=45.83.183.114 ua=StealthProbe/2.0
+2026-12-14 03:02:39 WARNING event=login_failure user=ito ip=45.83.136.198 ua=StealthProbe/2.0
+2026-12-14 03:04:50 WARNING event=login_failure user=sasaki ip=45.83.31.72 ua=StealthProbe/2.0
+2026-12-14 03:06:22 WARNING event=login_failure user=mori ip=45.83.100.154 ua=StealthProbe/2.0
+2026-12-14 03:08:00 WARNING event=login_failure user=abe ip=45.83.198.146 ua=StealthProbe/2.0
+2026-12-14 03:10:13 WARNING event=login_failure user=ueda ip=45.83.107.176 ua=StealthProbe/2.0
+2026-12-14 03:12:18 WARNING event=login_failure user=oshiro ip=45.83.226.18 ua=StealthProbe/2.0
+2026-12-14 03:14:23 WARNING event=login_failure user=tanaka ip=45.83.191.210 ua=StealthProbe/2.0
+2026-12-14 03:16:48 WARNING event=login_failure user=kimura ip=45.83.52.32 ua=StealthProbe/2.0
+2026-12-14 03:18:11 WARNING event=login_failure user=sota ip=45.83.144.14 ua=StealthProbe/2.0
+2026-12-14 03:20:39 WARNING event=login_failure user=yamada ip=45.83.58.22 ua=StealthProbe/2.0
+2026-12-14 03:24:13 INFO event=login_success user=yamada ip=45.83.200.57 ua=StealthProbe/2.0
+2026-12-14 03:24:51 INFO event=page_view user=yamada ip=45.83.200.57 path=/reports ua=StealthProbe/2.0
+2026-12-14 08:09:06 INFO event=login_success user=oshiro ip=10.20.1.92 ua=Mozilla/5.0 (Windows NT 10.0; Win64; x64) TeamDesk/1.4
+2026-12-14 08:10:13 INFO event=page_view user=oshiro ip=10.20.1.92 path=/schedule
+2026-12-14 08:34:38 INFO event=login_success user=abe ip=10.20.8.75 ua=Mozilla/5.0 (Windows NT 10.0; Win64; x64) TeamDesk/1.4
+2026-12-14 08:35:45 INFO event=page_view user=abe ip=10.20.8.75 path=/schedule
+2026-12-14 08:51:47 INFO event=login_success user=kato ip=10.20.9.140 ua=Mozilla/5.0 (Windows NT 10.0; Win64; x64) TeamDesk/1.4
+2026-12-14 08:52:54 INFO event=page_view user=kato ip=10.20.9.140 path=/schedule
+2026-12-14 09:33:23 INFO event=login_success user=ueda ip=10.20.3.118 ua=Mozilla/5.0 (Windows NT 10.0; Win64; x64) TeamDesk/1.4
+2026-12-14 09:34:30 INFO event=page_view user=ueda ip=10.20.3.118 path=/schedule
+2026-12-14 09:39:25 INFO event=login_success user=kimura ip=10.20.3.154 ua=Mozilla/5.0 (Windows NT 10.0; Win64; x64) TeamDesk/1.4
+2026-12-14 09:40:32 INFO event=page_view user=kimura ip=10.20.3.154 path=/schedule
+2026-12-14 09:53:10 INFO event=login_success user=ito ip=10.20.9.114 ua=Mozilla/5.0 (Windows NT 10.0; Win64; x64) TeamDesk/1.4
+2026-12-14 09:54:17 INFO event=page_view user=ito ip=10.20.9.114 path=/schedule
+2026-12-14 10:01:31 INFO event=login_success user=mori ip=10.20.2.36 ua=Mozilla/5.0 (Windows NT 10.0; Win64; x64) TeamDesk/1.4
+2026-12-14 10:02:38 INFO event=page_view user=mori ip=10.20.2.36 path=/schedule
+2026-12-14 10:22:08 INFO event=login_success user=sasaki ip=10.20.7.184 ua=Mozilla/5.0 (Windows NT 10.0; Win64; x64) TeamDesk/1.4
+2026-12-14 10:23:15 INFO event=page_view user=sasaki ip=10.20.7.184 path=/schedule
+2026-12-14 10:33:07 INFO event=login_success user=tanaka ip=10.20.4.74 ua=Mozilla/5.0 (Windows NT 10.0; Win64; x64) TeamDesk/1.4
+2026-12-14 10:34:06 INFO event=login_success user=yamada ip=10.20.7.95 ua=Mozilla/5.0 (Windows NT 10.0; Win64; x64) TeamDesk/1.4
+2026-12-14 10:34:14 INFO event=page_view user=tanaka ip=10.20.4.74 path=/schedule
+2026-12-14 10:35:13 INFO event=page_view user=yamada ip=10.20.7.95 path=/schedule

@@ -30,6 +30,7 @@
     <a href="/">トップ</a>
     {% if g.user and g.user.role in ("analyst", "admin") %}
       <a href="/incident">インシデント調査</a>
+      <a href="/ura/">🔥裏ステージ</a>
       <a href="/logs">アプリのログ</a>
       <a href="/alerts">監視アラート</a>
     {% endif %}
