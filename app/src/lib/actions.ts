@@ -3,7 +3,7 @@
 import { createHash } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { getQuiz, getTopic, type FlagDef } from "./content";
-import { markDone, resetProgress, saveQuizScore } from "./db";
+import { markDone, resetAllProgress, resetProgress, saveQuizScore } from "./db";
 import { diffReward, getPlayer, type Reward } from "./rpg";
 
 async function requireTopic(slug: string) {
@@ -92,5 +92,11 @@ export async function completeDefense(slug: string): Promise<Reward> {
 export async function resetTopic(slug: string): Promise<void> {
   await requireTopic(slug);
   resetProgress(slug);
+  refresh();
+}
+
+/** セーブデータ(全テーマの進捗)を完全に消す。レベルは 1 に戻る。 */
+export async function resetAll(): Promise<void> {
+  resetAllProgress();
   refresh();
 }
