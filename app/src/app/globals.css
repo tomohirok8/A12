@@ -206,3 +206,145 @@ h1, h2, h3 { line-height: 1.4; }
 .title-list { list-style: none; padding: 0; }
 .title-list li { padding: .2rem 0; color: var(--muted); }
 .title-list li.got { color: var(--text); }
+
+/* =======================================================================
+   RPG トップ(ドラクエ風タイトル画面・ワールドマップ)
+   ======================================================================= */
+:root {
+  --pixel: "DotGothic16", ui-monospace, "Hiragino Sans", "Noto Sans JP", monospace;
+  --win-bg: #0a1430;
+  --win-bg2: #0d1a3d;
+  --win-border: #e8edf7;
+}
+
+/* コマンドウィンドウ(紺地＋白の二重枠。クラシック JRPG のメッセージ枠) */
+.cmd-window {
+  position: relative;
+  background: linear-gradient(180deg, var(--win-bg2), var(--win-bg));
+  border: 3px solid var(--win-border);
+  border-radius: 10px;
+  box-shadow: 0 0 0 3px #0a1430, 0 0 0 5px var(--win-border), 0 6px 24px rgba(0, 0, 0, .5);
+  padding: 1.1rem 1.3rem;
+  margin: 1.5rem 0;
+  font-family: var(--pixel);
+}
+
+/* ---- タイトル画面 ---- */
+.title-screen {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 3px solid var(--win-border);
+  box-shadow: 0 0 0 3px #060b1c, 0 0 0 5px var(--win-border), 0 8px 30px rgba(0, 0, 0, .6);
+  background: radial-gradient(130% 120% at 50% 0%, #142a66 0%, #0a1430 45%, #050a1c 100%);
+  padding: 2.4rem 1.5rem 2rem;
+  text-align: center;
+  font-family: var(--pixel);
+}
+.starfield { position: absolute; inset: 0; pointer-events: none; }
+.star {
+  position: absolute; background: #fff; border-radius: 1px;
+  animation: twinkle 2s ease-in-out infinite; opacity: .25;
+}
+@keyframes twinkle { 0%, 100% { opacity: .15; transform: scale(.8); } 50% { opacity: 1; transform: scale(1.3); } }
+
+.title-inner { position: relative; z-index: 1; }
+.title-pre {
+  margin: 0; letter-spacing: .5em; color: var(--gold); font-weight: 700;
+  font-size: 1rem; text-indent: .5em; animation: float 3s ease-in-out infinite;
+}
+.game-title {
+  margin: .2rem 0 .4rem; font-family: var(--pixel); font-weight: 700; line-height: 1.1;
+  font-size: clamp(2.4rem, 9vw, 4.5rem); color: #fff;
+  text-shadow: 0 2px 0 #1b3a8f, 0 4px 0 #0a1430, 0 0 18px rgba(88, 166, 255, .6);
+  animation: float 3.4s ease-in-out infinite;
+}
+.title-sub { margin: 0 0 1.2rem; color: #cdd7ee; letter-spacing: .15em; }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+/* ---- 戦闘シーン(勇者 vs モンスター) ---- */
+.battle-scene {
+  display: flex; align-items: center; justify-content: center; gap: 1.2rem;
+  font-size: clamp(2.2rem, 7vw, 3.2rem); margin: .5rem 0 1.6rem; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .5));
+}
+.sprite { display: inline-block; line-height: 1; }
+.sprite.bob { animation: bob 1s ease-in-out infinite; }
+.sprite.step { animation: step 0.6s steps(2) infinite; }
+.sprite.spark { animation: spark 0.9s ease-in-out infinite; }
+.sprite.foe { transform: scaleX(-1); }
+@keyframes bob { 0%, 100% { transform: translateY(0) scaleX(-1); } 50% { transform: translateY(-8px) scaleX(-1); } }
+@keyframes step { 0% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-3px) rotate(4deg); } 100% { transform: translateY(0) rotate(-4deg); } }
+@keyframes spark { 0%, 100% { transform: scale(1) rotate(-12deg); opacity: .85; } 50% { transform: scale(1.35) rotate(12deg); opacity: 1; filter: drop-shadow(0 0 8px #ffe08a); } }
+
+/* ---- スタートメニュー ---- */
+.start-menu {
+  display: inline-flex; flex-direction: column; gap: .35rem; text-align: left;
+  margin: 0 auto; padding: 1rem 1.6rem 1rem 1.1rem; min-width: min(320px, 90%);
+}
+.cmd-item {
+  display: flex; align-items: center; gap: .6rem; color: #fff; text-decoration: none;
+  font-size: 1.15rem; padding: .15rem .2rem;
+}
+.cmd-item .cursor { color: var(--gold); opacity: 0; transition: opacity .1s; }
+.cmd-item:hover { color: var(--gold); }
+.cmd-item:hover .cursor { opacity: 1; }
+.cmd-item.primary .cursor { opacity: 1; animation: cursor-blink 1s steps(1) infinite; }
+.cmd-item.primary { color: var(--gold); }
+@keyframes cursor-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+.blink-hint { margin: 1rem 0 0; color: #cdd7ee; font-size: .9rem; animation: cursor-blink 1.1s steps(1) infinite; }
+
+/* ---- けんじゃのことば ---- */
+.scroll-window.sage { font-size: 1rem; }
+.scroll-window .speaker { margin: 0 0 .5rem; color: var(--gold); font-weight: 700; display: flex; align-items: center; gap: .5rem; }
+.sage-icon { font-size: 1.6rem; }
+.typewriter { margin: 0; color: #eef2fb; line-height: 1.9; animation: reveal .8s ease-out; }
+.typewriter strong { color: var(--ura); }
+@keyframes reveal { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* ---- ワールドマップ見出し ---- */
+.map-heading {
+  font-family: var(--pixel); display: flex; align-items: baseline; gap: .8rem; flex-wrap: wrap;
+  margin: 2rem 0 .5rem; font-size: 1.4rem; color: #fff;
+}
+.map-progress { font-size: .9rem; color: var(--gold); font-family: var(--pixel); }
+
+/* ---- ワールドマップ(コマンドウィンドウ内のステージ一覧) ---- */
+.worldmap { list-style: none; padding: .4rem; margin: 0 0 2rem; }
+.map-stage {
+  display: flex; align-items: center; gap: .7rem; padding: .55rem .7rem; border-radius: 8px;
+  border: 2px solid transparent; margin: .15rem 0;
+}
+.map-stage + .map-stage { border-top: 1px dashed rgba(232, 237, 247, .12); }
+.map-stage.disabled { opacity: .45; }
+.map-terrain { position: relative; font-size: 1.5rem; width: 1.8rem; text-align: center; }
+.party-marker { position: absolute; left: 50%; top: -1.1rem; transform: translateX(-50%); font-size: 1.1rem; animation: bob-up 1s ease-in-out infinite; }
+@keyframes bob-up { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(-5px); } }
+.map-stage .num { font-family: var(--pixel); color: var(--gold); width: 1.8rem; font-size: .95rem; }
+.map-stage .stage-main { flex: 1; display: flex; flex-direction: column; gap: .15rem; }
+.map-stage .title { font-weight: 700; color: #fff; text-decoration: none; font-family: var(--pixel); }
+.map-stage .title:hover { color: var(--gold); text-decoration: underline; }
+.map-stage.cleared { background: rgba(63, 185, 80, .10); border-color: rgba(63, 185, 80, .45); }
+.map-stage.here { background: rgba(227, 179, 65, .12); border-color: var(--gold); box-shadow: 0 0 18px rgba(227, 179, 65, .25); }
+.map-stage .status { color: #cdd7ee; font-size: .85rem; font-family: var(--pixel); white-space: nowrap; }
+.map-stage.cleared .status { color: var(--accent); }
+
+/* ---- BGM トグル(画面右下) ---- */
+.bgm-toggle {
+  position: fixed; left: 1.25rem; bottom: 1.25rem; z-index: 55;
+  display: inline-flex; align-items: center; gap: .4rem; cursor: pointer;
+  font-family: var(--pixel); font-size: .85rem; color: #cdd7ee;
+  background: linear-gradient(180deg, var(--win-bg2), var(--win-bg));
+  border: 2px solid var(--win-border); border-radius: 8px; padding: .4rem .7rem;
+  box-shadow: 0 0 0 2px var(--win-bg), 0 4px 14px rgba(0, 0, 0, .5);
+}
+.bgm-toggle:hover { color: #fff; }
+.bgm-toggle.on { color: var(--gold); border-color: var(--gold); }
+.bgm-toggle.on .bgm-note { animation: note-bounce .6s ease-in-out infinite; }
+.bgm-note { font-size: 1rem; display: inline-block; }
+@keyframes note-bounce { 0%, 100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-4px) rotate(6deg); } }
+
+/* アニメーションを控えめにする設定を尊重 */
+@media (prefers-reduced-motion: reduce) {
+  .star, .title-pre, .game-title, .sprite, .party-marker, .cmd-item.primary .cursor,
+  .blink-hint, .bgm-toggle.on .bgm-note, .typewriter { animation: none !important; }
+}
